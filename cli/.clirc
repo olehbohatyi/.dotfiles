@@ -53,7 +53,7 @@ export BAT_THEME=ansi
 
 # rg has no color env var at all — its colors can only come from a config
 # file. Guarded on existence because rg *errors out* on every invocation if
-# RIPGREP_CONFIG_PATH names a file that isn't there, so an unstowed machine
+# RIPGREP_CONFIG_PATH names a file that isn't there, so an unlinked machine
 # would get "failed to read the file specified in RIPGREP_CONFIG_PATH"
 # instead of search results.
 [ -f "$HOME/.ripgreprc" ] && export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"

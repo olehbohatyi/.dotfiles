@@ -3,8 +3,7 @@
 #
 #   git config --global include.path ~/.aliases
 #
-# (the stow-based install.sh does this automatically). See CLAUDE.md for
-# the reasoning and README.md for install instructions.
+# See CLAUDE.md for the reasoning and README.md for install instructions.
 #
 # co/br/ci/st/unstage/last follow the conventions from Pro Git's "Git
 # Aliases" chapter: https://git-scm.com/book/en/v2/Git-Basics-Git-Aliases

@@ -2,89 +2,74 @@
 
 My shell config for Bash, Zsh, PowerShell (Windows PowerShell 5.1 and
 PowerShell 7+), and the Ammonite Scala REPL. One prompt shape and color
-scheme across all of them, installed via [GNU Stow](https://www.gnu.org/software/stow/manual/stow.html)
-so everything is a symlink back into this repo, not a copy that drifts.
+scheme across all of them, symlinked from this repo into `$HOME`.
+
+For now this is a plain dotfiles repo with no installer. It will be managed
+with [moy](https://github.com/olehbohatyi/moy), my small dotfiles manager.
 
 ```
 λ username: .dotfiles (main) ∫
 ```
 
 Cyan `λ`, red username, yellow directory, blue git branch, green `∫`. Same
-shape, same colors, in every shell. Running as root/Administrator swaps in a
-plain red `user path #` instead, as a "be careful" cue.
+shape, same colors, in every shell. Running as root/Administrator switches to
+a dimmer `user dir (branch) #` with a dark-red user, as a "be careful" cue.
 
 ## What's here
 
 ```
-amm/.ammonite/    Ammonite REPL predef: helper.sc, import.sc, predef.sc
-bash/             .bash_profile, .bashrc
-zsh/              .zshrc
-pwsh/             profile.ps1
-git/              .aliases — git config fragment, included from ~/.gitconfig
-cli/              .clirc — modern CLI tool integration, shared by bash+zsh
-                  .ripgreprc — ripgrep colors (rg has no color env var)
-install.sh        Stow-based installer: bash, zsh, amm, git, cli (macOS/Linux)
-install.ps1       Profile installer for pwsh/profile.ps1 (any OS)
-test.sh           Syntax checks + regression tests (./test.sh)
+amm/     .ammonite/ — Ammonite REPL predef: helper.sc, import.sc, predef.sc
+bash/    .bash_profile, .bashrc
+zsh/     .zshrc
+pwsh/    .config/powershell/profile.ps1
+git/     .aliases — git config fragment, included from ~/.gitconfig
+cli/     .clirc — modern CLI tool integration, shared by bash+zsh
+         .ripgreprc — ripgrep colors (rg has no color env var)
+moy/     .config/moy/moy.toml — moy's own config
 ```
+
+Each folder is a package, and the paths inside it repeat `$HOME`:
+`zsh/.zshrc` belongs at `~/.zshrc`.
 
 See [CLAUDE.md](CLAUDE.md) for the conventions each of these follows and the
 reasoning behind the layout.
 
 ## Installing
 
-### A fresh machine
-
-**macOS / Linux** (needs [GNU Stow](https://www.gnu.org/software/stow/manual/stow.html)):
-
 ```bash
 git clone git@github.com:olehbohatyi/.dotfiles.git ~/.dotfiles
-cd ~/.dotfiles
-brew install stow   # or: sudo apt install stow / sudo dnf install stow
-./install.sh
 ```
 
-This symlinks `bash/`, `zsh/`, `amm/`, `git/`, and `cli/` into `$HOME` and
-registers `~/.aliases` in your `~/.gitconfig`. Install only a subset with
-`./install.sh zsh git`.
+### With moy
 
-**Windows / PowerShell** (any OS running pwsh):
+Install [moy](https://github.com/olehbohatyi/moy), then:
 
-```powershell
-git clone https://github.com/olehbohatyi/.dotfiles.git ~/.dotfiles
-cd ~/.dotfiles
-./install.ps1
+```bash
+moy c ~/.dotfiles   # use this folder
+moy a --dry-run     # see what would happen
+moy a               # attach everything, or one package: moy a zsh
 ```
 
-Run it once per PowerShell edition you use (Windows PowerShell 5.1 and
-PowerShell 7+ have separate profiles). Creating the symlink needs
-Administrator rights or Developer Mode enabled; without either, the script
-falls back to copying the file (see the script's `.NOTES` for details).
+If a file is already there, `moy` asks before touching it. See its README for
+the details.
 
-On a genuinely empty system there's nothing to conflict with, so this is
-the entire install.
+### By hand
 
-### A machine that already has dotfiles
+Link the files you want. `ln -s` refuses to replace an existing file, so move
+yours away first and merge anything machine-specific afterwards.
 
-Most real machines already have their own `~/.bashrc`, `~/.zshrc`,
-`~/.gitconfig`, or PowerShell profile. Both installers handle this the same
-way:
+```bash
+ln -s ~/.dotfiles/zsh/.zshrc ~/.zshrc
+ln -s ~/.dotfiles/cli/.clirc ~/.clirc
+ln -s ~/.dotfiles/cli/.ripgreprc ~/.ripgreprc
+```
 
-- **Default — backup, then stow.** Any real file (not already a symlink) at
-  a target path is moved to `~/.dotfiles-backup/<timestamp>/` before this
-  repo's version is symlinked in. Nothing is lost. Afterwards, open the
-  backup next to the repo's file and hand-merge anything machine-specific
-  (a corporate proxy variable, a local `PATH` tweak) into the repo, then
-  re-run the installer.
-- **`--adopt` (`./install.sh --adopt`) / `-Adopt` (`./install.ps1 -Adopt`)
-  — keep what's already there instead.** Pulls the existing file's content
-  *into the repo*, overwriting the repo's copy, then symlinks as normal.
-  Use this when the machine's current config is what you actually want to
-  keep long-term. Immediately run `git diff` in the repo and discard
-  whatever you don't want before committing.
+For Ammonite, link the `.sc` files one by one, not the whole `~/.ammonite`
+folder: Ammonite also keeps its history and cache there.
 
-Either way, nothing is silently overwritten — you either get a timestamped
-backup or an explicit `git diff` to review.
+On Windows the PowerShell profile lives elsewhere: link or copy
+`pwsh/.config/powershell/profile.ps1` to the path that
+`$PROFILE.CurrentUserAllHosts` prints, once per PowerShell edition.
 
 ## Git aliases
 
@@ -100,8 +85,8 @@ Both require a pathspec, so a bare `git r` errors rather than wiping
 everything.
 
 It's included via `include.path` rather than being a full `.gitconfig`, so
-it never touches `user.name`/`user.email`/signing config. `install.sh`
-registers the include automatically; without the installer, run:
+it never touches `user.name`/`user.email`/signing config. Link it to
+`~/.aliases`, then register it once:
 
 ```bash
 git config --global include.path ~/.aliases
@@ -158,18 +143,6 @@ than hardcoded RGB); `rg` has no color env var at all, so it reads
 [Scoop](https://scoop.sh/), [`PSReadLine`](https://learn.microsoft.com/en-us/powershell/module/psreadline/)
 (tab completion/history, ships with PowerShell 7+), [`gsudo`](https://github.com/gerardog/gsudo)
 (a Windows `sudo`).
-
-## Tests
-
-```bash
-./test.sh
-```
-
-Syntax-checks bash, zsh and PowerShell, then re-tests every bug this repo has
-actually hit — prompt colours matching across shells, escape sequences marked
-zero-width, the dotfile path-splitting traps, and the installer run against a
-throwaway `$HOME`. Only writes inside a temp dir; skips zsh/pwsh checks rather
-than failing if those aren't installed.
 
 ## Roadmap
 

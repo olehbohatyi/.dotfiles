@@ -5,32 +5,31 @@ Guidance for agents/contributors working in this repo.
 ## What this is
 
 Personal dotfiles: shell/REPL config for Bash, Zsh, PowerShell, and
-Ammonite, installed as symlinks via GNU Stow. No application code — only
-startup scripts and install tooling.
+Ammonite, symlinked into `$HOME`. No application code, no installer and no
+test suite — only startup scripts. For now it is a plain dotfiles repo; it
+will be managed with [moy](https://github.com/olehbohatyi/moy).
 
 ## Layout
 
 ```
-amm/.ammonite/    Ammonite predef: helper.sc, import.sc, predef.sc
-bash/             .bash_profile, .bashrc
-zsh/              .zshrc
-pwsh/             profile.ps1 (not stowed — see below)
-git/              .aliases — included from ~/.gitconfig via include.path
-cli/              .clirc — modern CLI tool integration, sourced by bash+zsh
-                  .ripgreprc — rg colors, loaded via RIPGREP_CONFIG_PATH
-install.sh        Stow installer: bash/zsh/amm/git/cli (macOS/Linux)
-install.ps1       Profile installer for pwsh/profile.ps1 (any OS)
+amm/     .ammonite/ — Ammonite predef: helper.sc, import.sc, predef.sc
+         .ammonite/.moyignore — keeps Ammonite's runtime files out
+bash/    .bash_profile, .bashrc
+zsh/     .zshrc
+pwsh/    .config/powershell/profile.ps1
+git/     .aliases — included from ~/.gitconfig via include.path
+cli/     .clirc — modern CLI tool integration, sourced by bash+zsh
+         .ripgreprc — rg colors, loaded via RIPGREP_CONFIG_PATH
+moy/     .config/moy/moy.toml — moy's own config
 ```
 
-Each package directory except `git/` mirrors `$HOME` exactly — `stow bash`
-links `bash/.bashrc` → `~/.bashrc`. Don't add a file to a package unless it
+Each top-level directory is a package that mirrors `$HOME` exactly:
+`bash/.bashrc` → `~/.bashrc`. Don't add a file to a package unless it
 belongs at that identical path under `$HOME`.
 
-`pwsh/` isn't stowed: `$PROFILE.CurrentUserAllHosts` resolves to a
-different path per PS edition/OS, so it needs runtime resolution, not a
-static symlink target — `install.ps1` handles it. Never hardcode a profile
-path; PowerShell's own `$PROFILE` already accounts for edition/OS and
-Documents-folder redirection.
+`pwsh/` follows the macOS/Linux path for PowerShell 7+. On Windows
+`$PROFILE.CurrentUserAllHosts` resolves elsewhere, per edition and with
+Documents-folder redirection, so ask `$PROFILE` there; never hardcode it.
 
 `git/.aliases` is an include fragment (`git config --global include.path
 ~/.aliases`), not a full `.gitconfig` — never let it own
@@ -55,7 +54,7 @@ palette and swaps the sigil, keeping the directory and git segment:
 dark-red user (`\e[0;31m` / `%F{1}` / `DarkRed`), grey dir (`\e[0;37m` /
 `%F{7}` / `Gray`), dim git branch (`\e[0;90m` / `%F{8}` / `DarkGray`). Change
 the design in
-`bash/.bashrc`, `zsh/.zshrc`, `pwsh/profile.ps1` **and
+`bash/.bashrc`, `zsh/.zshrc`, `pwsh/.config/powershell/profile.ps1` **and
 `amm/.ammonite/predef.sc`** together — never just one. All four render the
 full shape including the git segment. Ammonite gets there through fansi
 (`LightCyan`/`LightRed`/`LightYellow`/`LightBlue`/`LightGreen`), which emits
@@ -72,7 +71,8 @@ printed `((HEAD detached at abc1234))` — don't reintroduce it.
 The shells keep their own copy of `git_branch` rather than sharing one from
 `cli/.clirc`, because that file is sourced conditionally (`[ -f ~/.clirc ]`)
 and a machine without it would leave the prompt calling a function that
-doesn't exist. The two copies must stay byte-identical; `test.sh` checks.
+doesn't exist. The two copies must stay byte-identical; nothing checks
+this automatically, so diff them after an edit.
 
 **Escapes must be marked zero-width.** bash wraps every sequence in
 `\[ \]`, zsh in `%{ %}`. These tell readline/zle the bytes occupy no
@@ -109,8 +109,9 @@ maps to `Dark*`. Git branch is bright blue everywhere: `\e[0;94m` / `%F{12}`
   path's leaf with `Split-Path -Leaf`, not `(Get-Item $x).BaseName` —
   `BaseName` strips what .NET treats as an "extension," which for a
   dotfile-style name like `.dotfiles` is the entire name, leaving `""`.
-- **Zsh**: zsh-native (`%n`/`%~`/`%F{n}`, `setopt PROMPT_SUBST`, `[[ ]]`),
-  not bash-isms. https://www.bash2zsh.com/zsh_refcard/refcard.pdf
+- **Zsh**: zsh-native (`%n`/`%~`, `setopt PROMPT_SUBST`, `[[ ]]`), not
+  bash-isms — except prompt colors, which are literal escapes (see above).
+  https://www.bash2zsh.com/zsh_refcard/refcard.pdf
 - **Bash**: portable, quoted, `[ ]`/`[[ ]]`.
   https://www.gnu.org/savannah-checkouts/gnu/bash/manual/bash.html
   `.bash_profile` only sources `.bashrc` — all logic lives in `.bashrc`
@@ -135,7 +136,7 @@ Keep all logic in `.bashrc`.
 ## cli/.clirc — modern CLI tooling
 
 Sourced from both `bash/.bashrc` and `zsh/.zshrc` (guarded by `[ -f
-~/.clirc ]`, since not every machine has run the installer yet). Wires in
+~/.clirc ]`, since not every machine has it linked). Wires in
 bat/eza/fd/rg/zoxide as aliases or `eval`'d shell-init output, plus
 single-letter shortcuts for the base commands themselves: `g`/`c`/`f`/`r`
 for git/bat/fd/rg. Every block is gated on `command -v <tool>` so a machine
@@ -165,7 +166,7 @@ never RGB or hex.** That's what makes the tools track the terminal theme the
 same way `%F{11}` does; hardcoding `38;2;r;g;b` anywhere here would freeze
 one tool against a moving background. The prompt palette and this table are
 one design — change the prompt in `bash/.bashrc` + `zsh/.zshrc` +
-`pwsh/profile.ps1` and update the `.clirc` table in the same commit.
+`pwsh/.config/powershell/profile.ps1` and update the `.clirc` table in the same commit.
 
 Each tool needs a different mechanism, and only one of the four is a
 straightforward env var:
@@ -188,92 +189,44 @@ straightforward env var:
 rg treats a missing config path as a hard error and prints `failed to read
 the file specified in RIPGREP_CONFIG_PATH` on *every* invocation instead of
 searching — so an unguarded export would break `rg` on any machine that
-hasn't stowed `cli` yet. That's the same "never break a fresh clone's shell"
+hasn't linked `cli` yet. That's the same "never break a fresh clone's shell"
 rule the `command -v` guards follow; keep the `[ -f ]` test.
 
 ## amm/ — Ammonite's runtime directory
 
-**`install.sh` must `mkdir -p ~/.ammonite` before stowing this package.**
-Stow only folds into a target directory that already exists; on a fresh
-machine where `~/.ammonite` is absent it symlinks the *whole directory* into
-the repo, and Ammonite then writes `history`, `cache/`, `.scala-build/` and
-per-JDK `rt-*.jar` files (hundreds of MB) straight into git. Verified both
-ways against a scratch `$HOME` — don't remove that guard. Any future package
-whose target directory is *also* the tool's runtime directory belongs in the
-same `case` block.
+**Never symlink `~/.ammonite` as a whole directory — link the files.**
+Ammonite writes `history`, `cache/`, `.scala-build/` and per-JDK `rt-*.jar`
+files (hundreds of MB) there, and through a directory link they land in this
+repo. moy links only files, so it is safe here. The same goes for any package
+whose target directory is also the tool's runtime directory.
 
-Both `.gitignore` and `.stow-local-ignore` here are **allowlists** — ignore
-everything, then re-include only the three tracked scripts (plus the two
-ignore files themselves, for git). Don't convert either back into a list of
-runtime file/directory names: a denylist goes stale the moment the tool
-writes somewhere new.
-
-Two things that make the allowlist work, verified against a scratch `$HOME`
-and with `git check-ignore -v`:
-
-- git won't descend into an excluded directory, so `.ammonite/` has to be
-  un-ignored on its own line before `!.ammonite/predef.sc` can match.
-- The standard default patterns in `.stow-local-ignore` are still
-  load-bearing here — without them a stray `.DS_Store` next to the tracked
-  scripts gets symlinked into `$HOME`.
-
-## Stow mirrors the filesystem, not git
-
-Stow symlinks whatever's physically on disk, ignoring `.gitignore`. Every
-package has a `.stow-local-ignore` so macOS's `.DS_Store` (regenerated any
-time Finder opens the folder) never gets symlinked into `$HOME`. A
-package-local `.stow-local-ignore` *replaces* Stow's default ignore list
-rather than extending it, so every package repeats the full pattern set —
-don't trim any of them down to "just the new pattern."
+`amm/.ammonite/.moyignore` is an **allowlist**: ignore everything, re-include
+`*.sc`. Don't convert it into a list of runtime file names: a denylist goes
+stale the moment the tool writes somewhere new. It only affects moy, not git.
 
 ## Merging into a machine that already has dotfiles
 
-Both installers offer two modes:
-1. **Backup then stow (default)** — moves any real file at the target path
-   to `~/.dotfiles-backup/<timestamp>/`, then symlinks. Hand-merge anything
-   machine-specific afterward.
-2. **`--adopt` / `-Adopt`** — pulls the existing file's content into the
-   repo instead, overwriting the repo's copy. Review with `git diff` before
-   committing.
-
-Never hand-copy a live `.bashrc`/`.zshrc` over the repo's version outside
-one of these flows — it silently drops whichever side didn't win.
+Never copy a live `.bashrc`/`.zshrc` over the repo's version, or the other
+way round, without keeping the old one — it silently drops whichever side
+didn't win. Back up first, then merge anything machine-specific by hand.
 
 ## Testing changes
 
-```bash
-./test.sh
-```
-
-Runs the syntax checks for all three shells plus a regression test for every
-bug that has actually bitten this repo: prompt colour parity between bash and
-zsh, escapes wrapped zero-width, no `%F{n}`, TERM-independence, `git_branch`
-not drifting between its two copies, the `.baseName`/`.BaseName` traps, ignore
-files not drifting, and the installer against a scratch `$HOME`. It writes
-only inside `mktemp -d`, needs no network, and skips optional tools (zsh,
-pwsh) rather than failing when they're absent.
-
-**Add a case to `test.sh` for any bug you fix here.** Every check in it
-exists because something broke first, which is what makes it worth running.
-Confirm a new check actually fails against the unfixed code before trusting
-it — three of the original checks passed for the wrong reason (they were
-matching the explanatory comments rather than the code), and only a
-deliberate mutation caught that.
-
-The individual commands, if you want to run one directly:
+There is no test suite. Check syntax:
 
 ```bash
-bash -n bash/.bashrc bash/.bash_profile cli/.clirc install.sh test.sh
-zsh -n zsh/.zshrc cli/.clirc
+bash -n bash/.bashrc bash/.bash_profile cli/.clirc
+zsh -n zsh/.zshrc
+zsh -n cli/.clirc
 ```
 
 ```bash
 pwsh -NoProfile -Command '$e=$null;$t=$null
-[System.Management.Automation.Language.Parser]::ParseFile("pwsh/profile.ps1",[ref]$t,[ref]$e) | Out-Null
+[System.Management.Automation.Language.Parser]::ParseFile("pwsh/.config/powershell/profile.ps1",[ref]$t,[ref]$e) | Out-Null
 if ($e.Count -eq 0) { "OK" } else { $e }'
 ```
 
-Prefer dry-running the installers against a scratch `$HOME` over running
-them for real, e.g. `HOME=/tmp/fake-home ./install.sh`. That's how a stray
-`.DS_Store` getting symlinked, and a `--adopt` run overwriting the wrong
-file, were both caught before they hit a real machine.
+After touching a prompt, also check by hand what has broken here before:
+colors matching across shells, escapes marked zero-width, no `%F{n}` in the
+zsh prompt, identical `git_branch` copies, and a directory with a dotfile name
+(`.dotfiles`) showing up in the prompt.
