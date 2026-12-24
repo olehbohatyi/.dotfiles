@@ -1,0 +1,4 @@
+# packages that are not needed on a system
+# [skip]
+# macos = ["i3"]
+# linux = ["aerospace"]
