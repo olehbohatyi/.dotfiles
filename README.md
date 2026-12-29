@@ -22,7 +22,8 @@ amm/     .ammonite/ — Ammonite REPL predef: helper.sc, import.sc, predef.sc
 bash/    .bash_profile, .bashrc
 zsh/     .zshrc
 pwsh/    .config/powershell/profile.ps1
-git/     .aliases — git config fragment, included from ~/.gitconfig
+git/     .config/git/ — config, and the aliases it includes
+shell/   .config/shell/aliases.sh — shell aliases, shared by bash+zsh
 cli/     .clirc — modern CLI tool integration, shared by bash+zsh
          .ripgreprc — ripgrep colors (rg has no color env var)
 moy/     .config/moy/moy.toml — moy's own config
@@ -60,6 +61,10 @@ yours away first and merge anything machine-specific afterwards.
 
 ```bash
 ln -s ~/.dotfiles/zsh/.zshrc ~/.zshrc
+mkdir -p ~/.config/git ~/.config/shell
+ln -s ~/.dotfiles/git/.config/git/config ~/.config/git/config
+ln -s ~/.dotfiles/git/.config/git/aliases ~/.config/git/aliases
+ln -s ~/.dotfiles/shell/.config/shell/aliases.sh ~/.config/shell/aliases.sh
 ln -s ~/.dotfiles/cli/.clirc ~/.clirc
 ln -s ~/.dotfiles/cli/.ripgreprc ~/.ripgreprc
 ```
@@ -73,26 +78,27 @@ On Windows the PowerShell profile lives elsewhere: link or copy
 
 ## Git aliases
 
-`git/.aliases` — short names for staging (`a`, `aa`, `ap`), branches (`br`,
-`sw`), fetch/push (`f`, `p`, `up`, `please`), undo (`r`, `unstage`, `undo`),
-stash (`ss`, `sl`, `sp`), rebase (`rbi`, `rbc`, `rba`), log (`lg`, `ll`,
-`last`), and cleanup of merged branches (`cleanup`). Full list is in the file
-itself — that's the source of truth, not this README.
+`git/.config/git/aliases` — short names grouped by first letter: add (`a`,
+`aa`, `ap`, `ua`), commit (`ci`, `cm`, `ca`, `cam`), branches (`br`, `brd`,
+`brm`, `sw`, `swc`), log (`l`, `ll`, `lg`, `last`), stash (`ss`, `sf`, `sl`,
+`sp`), rebase (`rbi`, `rbc`, `rba`), server (`f`, `fa`, `up`, `p`, `pf`).
+Plain words change the last commit (`fix`, `msg`, `undo`) or delete merged
+branches (`tidy`). `git al` lists them all; the file itself explains each one.
 
-The two undo directions are easy to mix up: `unstage` keeps your edits and
-just clears the index, `r` (restore) throws the working-tree edits away.
-Both require a pathspec, so a bare `git r` errors rather than wiping
-everything.
+The two undo directions are easy to mix up: `ua` keeps your edits and just
+clears the index, `sf` puts the edits away in the stash, and `git sp` brings
+them back.
 
-It's included via `include.path` rather than being a full `.gitconfig`, so
-it never touches `user.name`/`user.email`/signing config. Link it to
-`~/.aliases`, then register it once:
+Git reads `~/.config/git/config` on its own, and that file includes the
+aliases, so linking both files is enough. Your name, email and signing config
+stay in `~/.gitconfig`, outside this repo. On a new machine create that file
+first, otherwise `git config --global` writes them into the repo's `config`:
 
 ```bash
-git config --global include.path ~/.aliases
+touch ~/.gitconfig
 ```
 
-`cli/.clirc` also aliases the base command itself: `g` → `git`. It's a
+`shell/.config/shell/aliases.sh` also aliases the base command itself: `g` → `git`. It's a
 separate mechanism (a shell alias, not a git alias) so the two combine —
 `g aa`, `g st`, `g f` (fetch) all work.
 

@@ -1,0 +1,72 @@
+# Git aliases. The `config` file next to this one loads them.
+# Name, email and signing stay in ~/.gitconfig, never here.
+#
+# How to remember them: the first letter is the family.
+#   a.. add    c.. commit    br.. branch    sw.. switch
+#   l.. log    s.. stash     rb.. rebase    f.. fetch    p.. push
+# Plain words (fix, msg, undo, tidy) change the last commit or clean up.
+
+[alias]
+	# --- Look around ---
+	st = status -sb                      # status
+	df = diff                            # diff: not staged yet
+	dfs = diff --staged                  # diff staged: goes into the next commit
+	sh = show                            # show a commit
+	last = log -1 HEAD --stat            # last commit and its files
+
+	# --- l: log ---
+	l = log --oneline --decorate -15     # log: 15 latest commits
+	# log graph: all branches
+	lg = log --graph --oneline --decorate --all
+	# log long: with author and age
+	ll = log --pretty=format:'%C(yellow)%h%Creset %s %C(cyan)(%an, %ar)%Creset' --graph
+
+	# --- a: add ---
+	a = add                              # add files
+	aa = add --all                       # add all
+	ap = add --patch                     # add patch: choose piece by piece
+	ua = restore --staged --             # un-add: the opposite of a, keeps edits
+
+	# --- c: commit ---
+	ci = commit                          # commit: opens the editor
+	cm = commit --message                # commit message
+	ca = commit --all                    # commit all changed files
+	cam = commit --all --message         # commit all, message
+	cp = cherry-pick                     # cherry-pick: copy a commit here
+
+	# --- Last commit: only before push ---
+	fix = commit --amend --no-edit       # fix it: add staged changes to it
+	msg = commit --amend --only          # change only its message
+	undo = reset --soft HEAD~1           # undo it, changes stay staged
+
+	# --- sw, br: branches ---
+	sw = switch                          # switch branch
+	swc = switch -c                      # switch, create: new branch
+	br = branch                          # branch: list them
+	brd = branch -d                      # branch delete: only if merged
+	# branches merged: skips main/master/develop and those in use
+	brm = "!git branch --merged | grep -vE '^[*+]|^ *(main|master|develop)$'"
+	# tidy up: delete everything brm lists
+	tidy = "!git brm | xargs -n 1 git branch -d"
+
+	# --- f, p: server ---
+	f = fetch                            # fetch: get news, my files stay as is
+	fa = fetch --all --prune             # fetch all, forget deleted branches
+	up = pull --rebase --autostash       # update: get news, put my work on top
+	p = push                             # push
+	# push force: refuses if it would lose commits you have not pulled in
+	pf = push --force-with-lease --force-if-includes
+
+	# --- s: stash, put changes aside ---
+	ss = stash                           # stash save: everything
+	sf = stash push --                   # stash files: the given ones (none = all)
+	sl = stash list                      # stash list
+	sp = stash pop                       # stash pop: bring the latest back
+
+	# --- rb: rebase ---
+	rbi = rebase -i                      # rebase interactive
+	rbc = rebase --continue              # rebase continue: conflict solved
+	rba = rebase --abort                 # rebase abort: back to how it was
+
+	# --- Help ---
+	al = config --get-regexp ^alias\\.   # aliases: list them all

@@ -1,0 +1,9 @@
+# Git reads this file on its own, then ~/.gitconfig, which wins on conflicts.
+# Name, email and signing belong in ~/.gitconfig, never here.
+# New machine: run `touch ~/.gitconfig` first, or git will write them here.
+
+[include]
+	path = aliases
+
+[push]
+	autoSetupRemote = true    # first push of a new branch just works
