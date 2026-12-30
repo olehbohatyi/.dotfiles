@@ -20,6 +20,7 @@ pwsh/    .config/powershell/profile.ps1
 git/     .config/git/ — config (read by git natively) + aliases it includes
 shell/   .config/shell/ — shared by bash+zsh, sourced from both rc files:
          prompt.sh, path.sh, aliases.sh
+bat/     .config/bat/ — config, and two themes in the prompt's colors
 cli/     .clirc — modern CLI tool integration, sourced by bash+zsh
          .ripgreprc — rg colors, loaded via RIPGREP_CONFIG_PATH
 moy/     .config/moy/moy.toml — moy's own config
@@ -143,19 +144,19 @@ PATH and boy come before anything that checks `command -v`.
 
 ## cli/.clirc — modern CLI tooling
 
+Going away: each program moves to its own config file and `aliases.sh`, one at
+a time (bat is done), and the file is deleted at the end. Add nothing here.
+
 Sourced from both `bash/.bashrc` and `zsh/.zshrc` (guarded by `[ -f
 ~/.clirc ]`, since not every machine has it linked). Wires in
-bat/eza/fd/rg/zoxide as aliases or `eval`'d shell-init output, plus
-single-letter shortcuts for the base commands themselves: `c`/`f`/`r`
-for bat/fd/rg. Every block is gated on `command -v <tool>` so a machine
+eza/fd/rg/zoxide as aliases or `eval`'d shell-init output, plus
+single-letter shortcuts for the base commands themselves: `f`/`r`
+for fd/rg. Every block is gated on `command -v <tool>` so a machine
 missing any of them just skips that line instead of breaking the shell —
 this file should never be the reason a fresh clone's shell fails to start.
 
-Debian/Ubuntu package `bat` and `fd` under different binary names
-(`batcat`, `fdfind`) to avoid clashing with unrelated existing packages.
-`.clirc` checks both names; if you add a new tool here, check whether it
-has the same problem before assuming the binary name matches the package
-name.
+Debian/Ubuntu package `fd` as `fdfind` to avoid clashing with an unrelated
+existing package, so `.clirc` checks both names.
 
 zoxide needs to know which shell it's initializing for (`zoxide init bash`
 vs `zoxide init zsh`). Since this file is shared, it branches on
@@ -164,8 +165,8 @@ file per shell.
 
 ## shell/.config/shell/aliases.sh
 
-Shell aliases, moving here from `.clirc` one program at a time (git, boy and
-moy so far).
+Shell aliases, moving here from `.clirc` one program at a time (git, boy, moy
+and bat so far).
 Sourced last in both rc files so `command -v` sees everything on PATH. Every
 program's alias is gated on `command -v`, git included. `g` is a shell alias
 for `git`, distinct from `git/.config/git/aliases` (those are `git <alias>`
@@ -181,7 +182,7 @@ means one more letter in the list and in the comment above it.
 
 ## Unified tool colors
 
-`.clirc` themes bat/eza/fd/rg onto the same five bright-ANSI slots as the
+`.clirc` themes eza/fd/rg, and bat's own themes follow it, onto the same five bright-ANSI slots as the
 prompt (9 red, 10 green, 11 yellow, 12 blue, 14 cyan) — the palette table
 lives in `.clirc` itself, above the exports. **These are palette indices,
 never RGB or hex.** That's what makes the tools track the terminal theme the
@@ -200,11 +201,14 @@ straightforward env var:
   only it has. Watch out: `tw` exists in *both* with unrelated meanings —
   "other-writable dir" in `LS_COLORS`, "other-write permission bit" in
   `EZA_COLORS`.
-- **bat** ignores env colors entirely; its themes carry hardcoded RGB. Only
-  the `ansi` theme renders through the terminal's 16 colors — `base16` and
-  `base16-256` are 256-color and will *not* follow the palette. Don't
-  "upgrade" `BAT_THEME` to a prettier theme without accepting that it opts
-  bat out of the shared palette.
+- **bat** ignores env colors, and its own `ansi` theme uses the standard
+  colors, not the bright ones of the prompt. So it has its own themes in
+  `bat/.config/bat/themes/`: `lambda` (default) and `prompt`. They use all eight
+  bright colors, white and magenta included, and share the same roles: change a
+  role in both. A color is a palette number: `#0b000000` is 11, bright yellow. bat compiles it on the first run, but after
+  editing a theme or updating bat it needs `bat cache --build`; with an old
+  cache bat stops with an error, and `cat` is aliased to it. If the theme file
+  isn't linked, bat only warns and uses its default.
 - **rg** has no color env var at all, which is why `cli/.ripgreprc` exists.
 
 `RIPGREP_CONFIG_PATH` is the one export that's guarded on the file existing.

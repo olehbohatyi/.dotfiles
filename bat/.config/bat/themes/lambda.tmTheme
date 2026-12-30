@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Keywords are cyan, like the λ in the shell prompt.
+  Based on bat's own "ansi" theme. White text: for dark terminals only.
+
+  A color is a number of the terminal palette, written #NN000000:
+  08 grey, 09 red, 0a green, 0b yellow, 0c blue, 0d magenta, 0e cyan, 0f white.
+  #00000001 means the default color of the terminal.
+
+  bat keeps a compiled copy: rebuild it after editing this file or updating bat.
+  The command is in the config file next to the themes folder.
+-->
+<plist version="1.0">
+<dict>
+  <key>name</key> <string>lambda</string>
+  <key>settings</key>
+  <array>
+    <!-- plain text: white -->
+    <dict>
+      <key>settings</key>
+      <dict>
+        <key>background</key>       <string>#00000001</string>
+        <key>foreground</key>       <string>#0f000000</string>
+        <key>gutter</key>           <string>#00000001</string>
+        <key>gutterForeground</key> <string>#00000001</string>
+      </dict>
+    </dict>
+
+    <!-- private, final, export: bright magenta -->
+    <dict>
+      <key>scope</key>
+      <string>
+        storage.modifier
+      </string>
+      <key>settings</key> <dict><key>foreground</key> <string>#0d000000</string></dict>
+    </dict>
+
+    <!-- val, def, if, tags: bright cyan -->
+    <dict>
+      <key>scope</key>
+      <string>
+        keyword, storage, entity.name.tag, meta.selector, string.other.link,
+        punctuation.definition.string.end.markdown,
+        punctuation.definition.string.begin.markdown, markup.changed,
+        punctuation.section.embedded, variable.interpolation
+      </string>
+      <key>settings</key> <dict><key>foreground</key> <string>#0e000000</string></dict>
+    </dict>
+
+    <!-- strings, added lines: bright green -->
+    <dict>
+      <key>scope</key>
+      <string>
+        string, constant.other.symbol, entity.other.inherited-class, markup.raw.inline,
+        markup.inserted
+      </string>
+      <key>settings</key> <dict><key>foreground</key> <string>#0a000000</string></dict>
+    </dict>
+
+    <!-- numbers, constants, classes: bright red -->
+    <dict>
+      <key>scope</key>
+      <string>
+        support.class, entity.name.class, entity.name.type.class, entity.name,
+        constant.numeric, constant, entity.other.attribute-name, keyword.other.unit,
+        meta.link, markup.quote
+      </string>
+      <key>settings</key> <dict><key>foreground</key> <string>#09000000</string></dict>
+    </dict>
+
+    <!-- functions, headings: bright yellow -->
+    <dict>
+      <key>scope</key>
+      <string>
+        entity.name.function, meta.require, support.function.any-method,
+        keyword.other.special-method, entity.other.attribute-name.id,
+        punctuation.definition.entity, markup.heading punctuation.definition.heading,
+        entity.name.section, markup.heading - text.html.markdown, meta.mapping.key
+        string.quoted.double
+      </string>
+      <key>settings</key> <dict><key>foreground</key> <string>#0b000000</string></dict>
+    </dict>
+
+    <!-- parameters, built-in commands, escapes: bright blue -->
+    <dict>
+      <key>scope</key>
+      <string>
+        entity.name.label, variable.parameter, support.function, constant.other.color,
+        string.regexp, constant.character.escape
+      </string>
+      <key>settings</key> <dict><key>foreground</key> <string>#0c000000</string></dict>
+    </dict>
+
+    <!-- comments: grey -->
+    <dict>
+      <key>scope</key>
+      <string>
+        comment, punctuation.definition.comment
+      </string>
+      <key>settings</key> <dict><key>foreground</key> <string>#08000000</string></dict>
+    </dict>
+
+    <!-- removed lines: bright red -->
+    <dict>
+      <key>scope</key>
+      <string>
+        markup.deleted
+      </string>
+      <key>settings</key> <dict><key>foreground</key> <string>#09000000</string></dict>
+    </dict>
+
+    <!-- bold: bright red -->
+    <dict>
+      <key>scope</key>
+      <string>
+        markup.bold, punctuation.definition.bold
+      </string>
+      <key>settings</key> <dict><key>foreground</key> <string>#09000000</string> <key>fontStyle</key> <string>bold</string></dict>
+    </dict>
+
+    <!-- italic: bright cyan -->
+    <dict>
+      <key>scope</key>
+      <string>
+        markup.italic, punctuation.definition.italic
+      </string>
+      <key>settings</key> <dict><key>foreground</key> <string>#0e000000</string> <key>fontStyle</key> <string>italic</string></dict>
+    </dict>
+
+    <!-- code that is an error: on a colored background -->
+    <dict>
+      <key>scope</key> <string>invalid.illegal</string>
+      <key>settings</key> <dict><key>background</key> <string>#09000000</string></dict>
+    </dict>
+
+    <dict>
+      <key>scope</key> <string>invalid.broken</string>
+      <key>settings</key> <dict><key>background</key> <string>#0b000000</string></dict>
+    </dict>
+  </array>
+</dict>
+</plist>

@@ -1,0 +1,6 @@
+# Two themes in the bright colors of the shell prompt: lambda and prompt.
+# The other one for a single file: bat --theme=prompt FILE
+#
+# If bat stops with an error after an update, or you edit a theme, run:
+#   bat cache --build
+--theme=lambda

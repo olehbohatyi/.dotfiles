@@ -32,3 +32,10 @@ if command -v moy >/dev/null 2>&1; then
   done
   unset _cmd
 fi
+
+# --- bat: view files ---
+# cat, c   show a file with colors
+if command -v bat >/dev/null 2>&1; then
+  alias cat='bat'
+  alias c='bat'
+fi

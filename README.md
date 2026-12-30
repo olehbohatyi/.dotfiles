@@ -26,6 +26,7 @@ zsh/     .zshrc
 pwsh/    .config/powershell/profile.ps1
 git/     .config/git/ — config, and the aliases it includes
 shell/   .config/shell/ — shared by bash+zsh: prompt.sh, path.sh, aliases.sh
+bat/     .config/bat/ — config, and two themes in the prompt's colors
 cli/     .clirc — modern CLI tool integration, shared by bash+zsh
          .ripgreprc — ripgrep colors (rg has no color env var)
 moy/     .config/moy/moy.toml — moy's own config
@@ -83,6 +84,9 @@ mkdir -p ~/.config/git ~/.config/shell
 ln -s ~/.dotfiles/git/.config/git/config ~/.config/git/config
 ln -s ~/.dotfiles/git/.config/git/aliases ~/.config/git/aliases
 ln -s ~/.dotfiles/shell/.config/shell/*.sh ~/.config/shell/
+mkdir -p ~/.config/bat/themes
+ln -s ~/.dotfiles/bat/.config/bat/config ~/.config/bat/config
+ln -s ~/.dotfiles/bat/.config/bat/themes/*.tmTheme ~/.config/bat/themes/
 ln -s ~/.dotfiles/cli/.clirc ~/.clirc
 ln -s ~/.dotfiles/cli/.ripgreprc ~/.ripgreprc
 ```
@@ -134,13 +138,13 @@ Two letters each: the program, then its command. They live in
 
 ## Modern CLI tools
 
-`cli/.clirc` (sourced by both bash and zsh) auto-wires these in *if
-installed* — nothing breaks if they're not, each one is behind a
+`cli/.clirc` and `shell/.config/shell/aliases.sh` (sourced by both bash and
+zsh) auto-wire these in *if installed* — nothing breaks if they're not, each one is behind a
 `command -v` check. Install any of these however you like (`brew install
 eza`, `apt install bat`, ...) and restart your shell — no repo changes
 needed.
 
-| Tool | Alias / integration in `.clirc` | Example commands |
+| Tool | Alias / integration | Example commands |
 |---|---|---|
 | [`bat`](https://github.com/sharkdp/bat) | `cat` / `c` → `bat` | `cat file.rs` / `c file.rs` — syntax-highlighted view (via the alias)<br>`bat -A file.txt` — show non-printable characters<br>`git diff \| bat` — colorized diff paging |
 | [`eza`](https://github.com/eza-community/eza) | `ls` / `ll` / `la` / `lt` | `ls` — icons + colors (`eza --icons`)<br>`ll` — long listing with git status (`eza -la --icons --git`)<br>`lt` — 2-level tree view (`eza --tree --icons --level=2`) |
@@ -151,7 +155,7 @@ needed.
 ### One palette across all of them
 
 Out of the box each of these tools picks its own colors, so a directory is
-one shade in `ls` and a different one in `fd`. `.clirc` points all four at
+one shade in `ls` and a different one in `fd`. They are all pointed at
 the same five bright-ANSI slots the prompt uses:
 
 | Slot | Color | In the prompt | In the tools |
@@ -167,9 +171,9 @@ your terminal theme defines — switch terminal themes and the tools move with
 the prompt instead of staying stuck on their own hardcoded colors.
 
 How each tool gets there: `fd` reads `LS_COLORS`; `eza` layers `EZA_COLORS`
-on top for its permission/size/date/git columns; `bat` uses the built-in
-`ansi` theme (the only one that renders via the terminal's 16 colors rather
-than hardcoded RGB); `rg` has no color env var at all, so it reads
+on top for its permission/size/date/git columns; `bat` has two
+themes in `bat/.config/bat/themes/`, `lambda` by default and `prompt` (if bat stops with an error after an
+update, run `bat cache --build`); `rg` has no color env var at all, so it reads
 `cli/.ripgreprc` via `RIPGREP_CONFIG_PATH`.
 
 **macOS / Linux:** [Homebrew](https://brew.sh/).
