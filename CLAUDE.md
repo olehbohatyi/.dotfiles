@@ -145,23 +145,21 @@ PATH and boy come before anything that checks `command -v`.
 ## cli/.clirc — modern CLI tooling
 
 Going away: each program moves to its own config file and `aliases.sh`, one at
-a time (bat is done), and the file is deleted at the end. Add nothing here.
+a time (bat and zoxide are done), and the file is deleted at the end. Add nothing here.
 
 Sourced from both `bash/.bashrc` and `zsh/.zshrc` (guarded by `[ -f
 ~/.clirc ]`, since not every machine has it linked). Wires in
-eza/fd/rg/zoxide as aliases or `eval`'d shell-init output, plus
-single-letter shortcuts for the base commands themselves: `f`/`r`
-for fd/rg. Every block is gated on `command -v <tool>` so a machine
+eza/fd/rg as aliases, plus single-letter shortcuts for the base commands
+themselves: `f`/`r` for fd/rg. Every block is gated on `command -v <tool>` so a machine
 missing any of them just skips that line instead of breaking the shell —
 this file should never be the reason a fresh clone's shell fails to start.
 
 Debian/Ubuntu package `fd` as `fdfind` to avoid clashing with an unrelated
 existing package, so `.clirc` checks both names.
 
-zoxide needs to know which shell it's initializing for (`zoxide init bash`
-vs `zoxide init zsh`). Since this file is shared, it branches on
-`$ZSH_VERSION`/`$BASH_VERSION` once at the top rather than duplicating the
-file per shell.
+Programs that need `eval "$(... init <shell>)"`, like zoxide, are not started
+here or in any other file of this repo: boy writes that line to its own
+`~/.boy/init.sh` when it installs them.
 
 ## shell/.config/shell/aliases.sh
 

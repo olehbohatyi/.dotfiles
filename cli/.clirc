@@ -73,19 +73,3 @@ fi
 if command -v rg >/dev/null 2>&1; then
   alias r='rg'
 fi
-
-# zoxide ships a shell-specific init generator; branch on which shell is
-# actually running this file rather than duplicating it per shell.
-# zoxide adds `z` as a new command rather than overriding `cd` itself
-# (deliberate — `zoxide init --cmd cd` exists if you ever want that instead).
-if [ -n "$ZSH_VERSION" ]; then
-  _clirc_shell=zsh
-elif [ -n "$BASH_VERSION" ]; then
-  _clirc_shell=bash
-fi
-
-if [ -n "$_clirc_shell" ]; then
-  command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init "$_clirc_shell")"
-fi
-
-unset _clirc_shell
