@@ -9,5 +9,4 @@
 [ -f "$HOME/.config/shell/path.sh" ] && . "$HOME/.config/shell/path.sh"
 [ -f "$HOME/.config/shell/env.sh" ] && . "$HOME/.config/shell/env.sh"
 [ -f "$HOME/.boy/init.sh" ] && . "$HOME/.boy/init.sh"
-[ -f "$HOME/.clirc" ] && . "$HOME/.clirc"
 [ -f "$HOME/.config/shell/aliases.sh" ] && . "$HOME/.config/shell/aliases.sh"

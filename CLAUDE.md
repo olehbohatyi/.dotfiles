@@ -23,7 +23,6 @@ shell/   .config/shell/ — shared by bash+zsh, sourced from both rc files:
 bat/     .config/bat/ — config, and two themes in the prompt's colors
 ripgrep/ .config/ripgrep/config — rg colors, loaded via RIPGREP_CONFIG_PATH
 fd/      .config/fd/ignore — read by fd natively, for every search
-cli/     .clirc — modern CLI tool integration, sourced by bash+zsh
 moy/     .config/moy/moy.toml — moy's own config
 ```
 
@@ -140,25 +139,8 @@ Login shells (Terminal.app, TTY, `bash -l`) read `.bash_profile`, not
 `.bash_profile` sources `.bashrc` so both get the same prompt/functions.
 
 Neither `.bashrc` nor `.zshrc` holds logic: both are the same list of guarded
-`source` lines. Order: prompt, secrets, `path.sh`, `env.sh`, boy, `.clirc`,
-`aliases.sh`.
+`source` lines. Order: prompt, secrets, `path.sh`, `env.sh`, boy, `aliases.sh`.
 PATH and boy come before anything that checks `command -v`.
-
-## cli/.clirc — modern CLI tooling
-
-Going away: each program moves to its own config file and `aliases.sh`, one at
-a time (only eza is left), and the file is deleted at the end.
-Add nothing here.
-
-Sourced from both `bash/.bashrc` and `zsh/.zshrc` (guarded by `[ -f
-~/.clirc ]`, since not every machine has it linked). Wires in
-eza's colors and aliases. The aliases are gated on `command -v eza`, so a
-machine without it just skips them instead of breaking the shell —
-this file should never be the reason a fresh clone's shell fails to start.
-
-Programs that need `eval "$(... init <shell>)"`, like zoxide, are not started
-here or in any other file of this repo: boy writes that line to its own
-`~/.boy/init.sh` when it installs them.
 
 ## shell/.config/shell/env.sh
 
@@ -171,10 +153,13 @@ export would be noise on any machine that hasn't linked `ripgrep` yet. Keep the 
 
 `LS_COLORS` is shared by fd and eza, so a change shows in both.
 
+Programs that need `eval "$(... init <shell>)"`, like zoxide, are not started
+here or in any other file of this repo: boy writes that line to its own
+`~/.boy/init.sh` when it installs them.
+
 ## shell/.config/shell/aliases.sh
 
-Shell aliases, moving here from `.clirc` one program at a time (git, boy, moy,
-bat, ripgrep and fd so far). `r` and `f` are only short names: never alias `rg`
+Every shell alias, one commented block per program. `r` and `f` are only short names: never alias `rg`
 over `grep` or `fd` over `find`, their options are different.
 
 `f` adds `--hidden`, because almost everything in this repo is under a dot name
@@ -197,14 +182,15 @@ means one more letter in the list and in the comment above it.
 
 ## Unified tool colors
 
-`.clirc` themes eza, `env.sh` themes fd, and the configs of bat and ripgrep follow, onto the same five bright-ANSI slots as the
-prompt (9 red, 10 green, 11 yellow, 12 blue, 14 cyan) — the palette table
-lives in `.clirc` itself, above the exports. **These are palette indices,
+eza and fd (through `env.sh`), bat and ripgrep (through their own configs) use
+the same five bright-ANSI slots as the prompt: 9 red, 10 green, 11 yellow, 12
+blue, 14 cyan. The table of what each color means is in `README.md`. **These are palette indices,
 never RGB or hex.** That's what makes the tools track the terminal theme the
 same way `%F{11}` does; hardcoding `38;2;r;g;b` anywhere here would freeze
 one tool against a moving background. The prompt palette and this table are
 one design — change the prompt in `shell/.config/shell/prompt.sh` +
-`pwsh/.config/powershell/profile.ps1` and update the `.clirc` table in the same commit.
+`pwsh/.config/powershell/profile.ps1` and update `env.sh`,
+the bat and ripgrep configs and the README table in the same commit.
 
 Each tool needs a different mechanism, and only one of the four is a
 straightforward env var:
@@ -250,8 +236,8 @@ didn't win. Back up first, then merge anything machine-specific by hand.
 There is no test suite. Check syntax:
 
 ```bash
-for f in bash/.bashrc bash/.bash_profile cli/.clirc shell/.config/shell/*.sh; do bash -n "$f"; done
-for f in zsh/.zshrc cli/.clirc shell/.config/shell/*.sh; do zsh -n "$f"; done
+for f in bash/.bashrc bash/.bash_profile shell/.config/shell/*.sh; do bash -n "$f"; done
+for f in zsh/.zshrc shell/.config/shell/*.sh; do zsh -n "$f"; done
 ```
 
 ```bash

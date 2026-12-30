@@ -55,3 +55,13 @@ elif command -v fdfind >/dev/null 2>&1; then
   alias fd='fdfind'
   alias f='fdfind --hidden'
 fi
+
+# --- eza: list files ---
+# ls   names             la   hidden files too
+# ll   details and git   lt   tree, two levels
+if command -v eza >/dev/null 2>&1; then
+  alias ls='eza'
+  alias ll='eza -la --git'
+  alias la='eza -a'
+  alias lt='eza --tree --level=2'
+fi

@@ -30,7 +30,6 @@ shell/   .config/shell/ — shared by bash+zsh: prompt.sh, path.sh, env.sh,
 bat/     .config/bat/ — config, and two themes in the prompt's colors
 ripgrep/ .config/ripgrep/config — search colors
 fd/      .config/fd/ignore — what fd never searches
-cli/     .clirc — modern CLI tool integration, shared by bash+zsh
 moy/     .config/moy/moy.toml — moy's own config
 ```
 
@@ -93,7 +92,6 @@ mkdir -p ~/.config/ripgrep
 ln -s ~/.dotfiles/ripgrep/.config/ripgrep/config ~/.config/ripgrep/config
 mkdir -p ~/.config/fd
 ln -s ~/.dotfiles/fd/.config/fd/ignore ~/.config/fd/ignore
-ln -s ~/.dotfiles/cli/.clirc ~/.clirc
 ```
 
 For Ammonite, link the `.sc` files one by one, not the whole `~/.ammonite`
@@ -143,8 +141,8 @@ Two letters each: the program, then its command. They live in
 
 ## Modern CLI tools
 
-`cli/.clirc` and `shell/.config/shell/aliases.sh` (sourced by both bash and
-zsh) auto-wire these in *if installed* — nothing breaks if they're not, each one is behind a
+`shell/.config/shell/aliases.sh` (sourced by both bash and zsh) wires these in
+*if installed* — nothing breaks if they're not, each one is behind a
 `command -v` check. Install any of these however you like (`brew install
 eza`, `apt install bat`, ...) and restart your shell — no repo changes
 needed.
