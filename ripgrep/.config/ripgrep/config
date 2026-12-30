@@ -1,0 +1,15 @@
+# ripgrep colors: the bright colors of the shell prompt, as palette numbers.
+# One option per line. ripgrep finds this file through RIPGREP_CONFIG_PATH,
+# set in ~/.config/shell/env.sh.
+
+# paths: bright yellow, like the folder in the prompt
+--colors=path:fg:11
+--colors=path:style:bold
+
+# line and column numbers: grey, so they stay in the background
+--colors=line:fg:8
+--colors=column:fg:8
+
+# the match: bright red, like the user name
+--colors=match:fg:9
+--colors=match:style:bold

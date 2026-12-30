@@ -19,10 +19,10 @@ zsh/     .zshrc
 pwsh/    .config/powershell/profile.ps1
 git/     .config/git/ — config (read by git natively) + aliases it includes
 shell/   .config/shell/ — shared by bash+zsh, sourced from both rc files:
-         prompt.sh, path.sh, aliases.sh
+         prompt.sh, path.sh, env.sh, aliases.sh
 bat/     .config/bat/ — config, and two themes in the prompt's colors
+ripgrep/ .config/ripgrep/config — rg colors, loaded via RIPGREP_CONFIG_PATH
 cli/     .clirc — modern CLI tool integration, sourced by bash+zsh
-         .ripgreprc — rg colors, loaded via RIPGREP_CONFIG_PATH
 moy/     .config/moy/moy.toml — moy's own config
 ```
 
@@ -139,18 +139,19 @@ Login shells (Terminal.app, TTY, `bash -l`) read `.bash_profile`, not
 `.bash_profile` sources `.bashrc` so both get the same prompt/functions.
 
 Neither `.bashrc` nor `.zshrc` holds logic: both are the same list of guarded
-`source` lines. Order: prompt, secrets, `path.sh`, boy, `.clirc`, `aliases.sh`.
+`source` lines. Order: prompt, secrets, `path.sh`, `env.sh`, boy, `.clirc`,
+`aliases.sh`.
 PATH and boy come before anything that checks `command -v`.
 
 ## cli/.clirc — modern CLI tooling
 
 Going away: each program moves to its own config file and `aliases.sh`, one at
-a time (bat and zoxide are done), and the file is deleted at the end. Add nothing here.
+a time (bat, zoxide and ripgrep are done), and the file is deleted at the end.
+Add nothing here.
 
 Sourced from both `bash/.bashrc` and `zsh/.zshrc` (guarded by `[ -f
 ~/.clirc ]`, since not every machine has it linked). Wires in
-eza/fd/rg as aliases, plus single-letter shortcuts for the base commands
-themselves: `f`/`r` for fd/rg. Every block is gated on `command -v <tool>` so a machine
+eza/fd as aliases, plus the single-letter `f` for fd. Every block is gated on `command -v <tool>` so a machine
 missing any of them just skips that line instead of breaking the shell —
 this file should never be the reason a fresh clone's shell fails to start.
 
@@ -161,10 +162,20 @@ Programs that need `eval "$(... init <shell>)"`, like zoxide, are not started
 here or in any other file of this repo: boy writes that line to its own
 `~/.boy/init.sh` when it installs them.
 
+## shell/.config/shell/env.sh
+
+Settings that a program reads only from an environment variable. A program
+that finds its own config file, like bat or git, gets no line here.
+
+`RIPGREP_CONFIG_PATH` is set only when the file exists: with a missing
+config rg still searches, but prints an error on every run, so an unguarded
+export would be noise on any machine that hasn't linked `ripgrep` yet. Keep the `[ -f ]` test.
+
 ## shell/.config/shell/aliases.sh
 
-Shell aliases, moving here from `.clirc` one program at a time (git, boy, moy
-and bat so far).
+Shell aliases, moving here from `.clirc` one program at a time (git, boy, moy,
+bat and ripgrep so far). `r` is only a short name: never alias `rg` over `grep`,
+its options are different.
 Sourced last in both rc files so `command -v` sees everything on PATH. Every
 program's alias is gated on `command -v`, git included. `g` is a shell alias
 for `git`, distinct from `git/.config/git/aliases` (those are `git <alias>`
@@ -180,7 +191,7 @@ means one more letter in the list and in the comment above it.
 
 ## Unified tool colors
 
-`.clirc` themes eza/fd/rg, and bat's own themes follow it, onto the same five bright-ANSI slots as the
+`.clirc` themes eza/fd, and the configs of bat and ripgrep follow it, onto the same five bright-ANSI slots as the
 prompt (9 red, 10 green, 11 yellow, 12 blue, 14 cyan) — the palette table
 lives in `.clirc` itself, above the exports. **These are palette indices,
 never RGB or hex.** That's what makes the tools track the terminal theme the
@@ -207,14 +218,8 @@ straightforward env var:
   editing a theme or updating bat it needs `bat cache --build`; with an old
   cache bat stops with an error, and `cat` is aliased to it. If the theme file
   isn't linked, bat only warns and uses its default.
-- **rg** has no color env var at all, which is why `cli/.ripgreprc` exists.
-
-`RIPGREP_CONFIG_PATH` is the one export that's guarded on the file existing.
-rg treats a missing config path as a hard error and prints `failed to read
-the file specified in RIPGREP_CONFIG_PATH` on *every* invocation instead of
-searching — so an unguarded export would break `rg` on any machine that
-hasn't linked `cli` yet. That's the same "never break a fresh clone's shell"
-rule the `command -v` guards follow; keep the `[ -f ]` test.
+- **rg** has no color env var at all, so they live in
+  `ripgrep/.config/ripgrep/config`; `env.sh` tells rg where it is.
 
 ## amm/ — Ammonite's runtime directory
 

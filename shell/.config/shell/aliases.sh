@@ -39,3 +39,9 @@ if command -v bat >/dev/null 2>&1; then
   alias cat='bat'
   alias c='bat'
 fi
+
+# --- ripgrep: search inside files ---
+# r   search text in this folder and below
+if command -v rg >/dev/null 2>&1; then
+  alias r='rg'
+fi

@@ -3,7 +3,7 @@
 # machine missing any of these tools just skips that block instead of
 # breaking the shell — install them whenever you get to it.
 #
-# Also adds single-letter shortcuts for the most-typed commands: f/r.
+# Also adds single-letter shortcuts for the most-typed commands: f.
 #
 # Debian/Ubuntu package fd under a different binary name (to avoid clashing
 # with an unrelated existing package), so both are checked: fd -> fdfind.
@@ -20,7 +20,7 @@
 #   10 bright green   prompt: ∫           here: executables, added/new
 #   11 bright yellow  prompt: dir         here: directories, paths, modified
 #   12 bright blue    prompt: git branch  here: dates, renames, special files
-#   14 bright cyan    prompt: λ           here: symlinks, sizes, line numbers
+#   14 bright cyan    prompt: λ           here: symlinks, sizes
 #
 # These are palette *indices*, not fixed RGB — they resolve to whatever the
 # terminal theme defines for those slots, exactly like the prompt's `%F{11}`
@@ -30,7 +30,7 @@
 #
 # Unlike the aliases below these are plain env vars, so they need no
 # `command -v` guard — an LS_COLORS with nothing installed to read it costs
-# nothing. RIPGREP_CONFIG_PATH is the one exception; see the note there.
+# nothing.
 
 # Read by fd, GNU ls, and eza (as the base layer under EZA_COLORS).
 export LS_COLORS='di=93:ln=96:or=91:mi=91:ex=92:fi=0:pi=94:so=94:bd=94:cd=94:su=91:sg=91:tw=91:ow=91:st=94'
@@ -44,13 +44,6 @@ export LS_COLORS='di=93:ln=96:or=91:mi=91:ex=92:fi=0:pi=94:so=94:bd=94:cd=94:su=
 # namespaces that happen to collide by name.
 export EZA_COLORS='ur=93:uw=91:ux=92:ue=92:gr=93:gw=91:gx=92:tr=93:tw=91:tx=92:sn=96:sb=36:uu=91:un=90:gu=91:gn=90:da=94:xx=90:hd=96:lp=96:bO=91:ga=92:gm=93:gd=91:gv=94:gt=96'
 
-# rg has no color env var at all — its colors can only come from a config
-# file. Guarded on existence because rg *errors out* on every invocation if
-# RIPGREP_CONFIG_PATH names a file that isn't there, so an unlinked machine
-# would get "failed to read the file specified in RIPGREP_CONFIG_PATH"
-# instead of search results.
-[ -f "$HOME/.ripgreprc" ] && export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
-
 if command -v eza >/dev/null 2>&1; then
   alias ls='eza --icons'
   alias ll='eza -la --icons --git'
@@ -58,18 +51,13 @@ if command -v eza >/dev/null 2>&1; then
   alias lt='eza --tree --icons --level=2'
 fi
 
-# rg and fd are deliberately NOT aliased over grep/find: unlike bat/eza
-# (drop-in output upgrades), rg/fd ship a simplified CLI that isn't
-# flag-compatible with the originals (e.g. rg is recursive by default).
-# Use rg/fd directly instead — r/f below are just shorter names for them.
+# fd is deliberately NOT aliased over find: unlike bat/eza (drop-in output
+# upgrades), it ships a simplified CLI that isn't flag-compatible with the
+# original. Use fd directly instead — f below is just a shorter name for it.
 if command -v fdfind >/dev/null 2>&1 && ! command -v fd >/dev/null 2>&1; then
   alias fd='fdfind'
 fi
 
 if command -v fd >/dev/null 2>&1 || command -v fdfind >/dev/null 2>&1; then
   alias f='fd'
-fi
-
-if command -v rg >/dev/null 2>&1; then
-  alias r='rg'
 fi

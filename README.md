@@ -25,10 +25,11 @@ bash/    .bash_profile, .bashrc
 zsh/     .zshrc
 pwsh/    .config/powershell/profile.ps1
 git/     .config/git/ — config, and the aliases it includes
-shell/   .config/shell/ — shared by bash+zsh: prompt.sh, path.sh, aliases.sh
+shell/   .config/shell/ — shared by bash+zsh: prompt.sh, path.sh, env.sh,
+         aliases.sh
 bat/     .config/bat/ — config, and two themes in the prompt's colors
+ripgrep/ .config/ripgrep/config — search colors
 cli/     .clirc — modern CLI tool integration, shared by bash+zsh
-         .ripgreprc — ripgrep colors (rg has no color env var)
 moy/     .config/moy/moy.toml — moy's own config
 ```
 
@@ -87,8 +88,9 @@ ln -s ~/.dotfiles/shell/.config/shell/*.sh ~/.config/shell/
 mkdir -p ~/.config/bat/themes
 ln -s ~/.dotfiles/bat/.config/bat/config ~/.config/bat/config
 ln -s ~/.dotfiles/bat/.config/bat/themes/*.tmTheme ~/.config/bat/themes/
+mkdir -p ~/.config/ripgrep
+ln -s ~/.dotfiles/ripgrep/.config/ripgrep/config ~/.config/ripgrep/config
 ln -s ~/.dotfiles/cli/.clirc ~/.clirc
-ln -s ~/.dotfiles/cli/.ripgreprc ~/.ripgreprc
 ```
 
 For Ammonite, link the `.sc` files one by one, not the whole `~/.ammonite`
@@ -164,7 +166,7 @@ the same five bright-ANSI slots the prompt uses:
 | 10 | bright green | `∫` | executables, git-new |
 | 11 | bright yellow | directory | directories, `rg` paths, git-modified |
 | 12 | bright blue | git branch | dates, renames, device/special files |
-| 14 | bright cyan | `λ` | symlinks, file sizes, `rg` line numbers |
+| 14 | bright cyan | `λ` | symlinks, file sizes |
 
 They're palette *indices*, not fixed RGB, so they resolve against whatever
 your terminal theme defines — switch terminal themes and the tools move with
@@ -174,7 +176,8 @@ How each tool gets there: `fd` reads `LS_COLORS`; `eza` layers `EZA_COLORS`
 on top for its permission/size/date/git columns; `bat` has two
 themes in `bat/.config/bat/themes/`, `lambda` by default and `prompt` (if bat stops with an error after an
 update, run `bat cache --build`); `rg` has no color env var at all, so it reads
-`cli/.ripgreprc` via `RIPGREP_CONFIG_PATH`.
+`ripgrep/.config/ripgrep/config`, whose path is set in
+`shell/.config/shell/env.sh`.
 
 **macOS / Linux:** [Homebrew](https://brew.sh/).
 
