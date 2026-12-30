@@ -72,11 +72,11 @@ exist. It is sourced first in both rc files: git is only needed when the prompt
 is drawn, and Starship, if boy has it installed, replaces this prompt on
 purpose.
 
-The branch comes from `git branch --show-current`, or `git rev-parse --short
+In all four the branch comes from `git branch --show-current`, or `git rev-parse --short
 HEAD` when that is empty, so a detached HEAD reads `(abc1234)`, a new repo
 without commits still shows its branch, and a directory outside any repo shows
-no segment. pwsh and Ammonite still use `git rev-parse --abbrev-ref HEAD`,
-which shows nothing in a repo without commits. In zsh a `%` in a branch name is
+no segment. pwsh saves and restores `$LASTEXITCODE` around these calls, or the
+prompt would overwrite the exit code of the user's last command. In zsh a `%` in a branch name is
 doubled, or the prompt would read it as a code. Don't pipe `git branch` through
 sed: it costs a second process and scales with the branch count.
 

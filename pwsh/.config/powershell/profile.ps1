@@ -20,10 +20,15 @@ $script:UserName = if ($script:OnWindows) { $env:USERNAME } else { $env:USER }
 function prompt {
   # Computed before the elevated branch below, because the root prompt shows
   # the same directory and git segment the normal one does.
+  # git changes $LASTEXITCODE, so the value of your last command is put back.
+  $ExitCode = $global:LASTEXITCODE
+  $Branch = $null
   try {
-    $Branch = git rev-parse --abbrev-ref HEAD 2>$null
-    if ($Branch -eq "HEAD") { $Branch = git rev-parse --short HEAD 2>$null }
+    $Branch = git branch --show-current 2>$null
+    # Empty inside a repo means a detached HEAD: show the short commit.
+    if (-not $Branch -and $LASTEXITCODE -eq 0) { $Branch = git rev-parse --short HEAD 2>$null }
   } catch {}
+  $global:LASTEXITCODE = $ExitCode
 
   $Path = $(
     if ($HOME -ne $PWD.Path) {
