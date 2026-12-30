@@ -104,6 +104,19 @@ separate mechanism (a shell alias, not a git alias) so the two combine —
 word: `gst`, `gaa`, `gcm "message"`. Those are generated from the git file when
 the shell starts, so a new git alias gets its `g` form by itself.
 
+## boy and moy aliases
+
+Two letters each: the program, then its command. They live in
+`shell/.config/shell/aliases.sh` and appear only if the program is installed.
+
+| [boy](https://github.com/olehbohatyi/boy), programs | [moy](https://github.com/olehbohatyi/moy), dotfiles |
+|---|---|
+| `bi` insert | `ma` attach |
+| `br` remove | `md` detach |
+| `bl` listed | `ms` status |
+| `bs` search | `mc` config |
+| `bu` update | |
+
 ## Modern CLI tools
 
 `cli/.clirc` (sourced by both bash and zsh) auto-wires these in *if

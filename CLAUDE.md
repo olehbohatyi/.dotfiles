@@ -158,7 +158,8 @@ file per shell.
 
 ## shell/.config/shell/aliases.sh
 
-Shell aliases, moving here from `.clirc` one program at a time (`g` so far).
+Shell aliases, moving here from `.clirc` one program at a time (git, boy and
+moy so far).
 Sourced last in both rc files so `command -v` sees everything on PATH. Every
 program's alias is gated on `command -v`, git included. `g` is a shell alias
 for `git`, distinct from `git/.config/git/aliases` (those are `git <alias>`
@@ -167,6 +168,10 @@ subcommands) — they combine, e.g. `g aa`.
 Every git alias also gets a one-word shell form (`git st` → `gst`), generated
 at startup from the names in `~/.config/git/aliases`. Never list them by hand
 here: add the alias to the git file and both forms appear.
+
+boy and moy get two-letter aliases, program letter + command letter (`boy i` →
+`bi`, `moy a` → `ma`), from a list of letters in a loop. A new command there
+means one more letter in the list and in the comment above it.
 
 ## Unified tool colors
 

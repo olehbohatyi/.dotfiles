@@ -14,3 +14,21 @@ if command -v git >/dev/null 2>&1; then
   done
   unset _name
 fi
+
+# --- boy: programs ---
+# bi insert   br remove   bl listed   bs search   bu update
+if command -v boy >/dev/null 2>&1; then
+  for _cmd in i r l s u; do
+    alias "b$_cmd=boy $_cmd"
+  done
+  unset _cmd
+fi
+
+# --- moy: dotfiles ---
+# ma attach   md detach   ms status   mc config
+if command -v moy >/dev/null 2>&1; then
+  for _cmd in a d s c; do
+    alias "m$_cmd=moy $_cmd"
+  done
+  unset _cmd
+fi
