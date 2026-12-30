@@ -18,7 +18,8 @@ bash/    .bash_profile, .bashrc
 zsh/     .zshrc
 pwsh/    .config/powershell/profile.ps1
 git/     .config/git/ — config (read by git natively) + aliases it includes
-shell/   .config/shell/aliases.sh — shell aliases, sourced by bash+zsh
+shell/   .config/shell/ — shared by bash+zsh, sourced from both rc files:
+         prompt.sh, path.sh, aliases.sh
 cli/     .clirc — modern CLI tool integration, sourced by bash+zsh
          .ripgreprc — rg colors, loaded via RIPGREP_CONFIG_PATH
 moy/     .config/moy/moy.toml — moy's own config
@@ -56,25 +57,28 @@ palette and swaps the sigil, keeping the directory and git segment:
 dark-red user (`\e[0;31m` / `%F{1}` / `DarkRed`), grey dir (`\e[0;37m` /
 `%F{7}` / `Gray`), dim git branch (`\e[0;90m` / `%F{8}` / `DarkGray`). Change
 the design in
-`bash/.bashrc`, `zsh/.zshrc`, `pwsh/.config/powershell/profile.ps1` **and
+`shell/.config/shell/prompt.sh`, `pwsh/.config/powershell/profile.ps1` **and
 `amm/.ammonite/predef.sc`** together — never just one. All four render the
 full shape including the git segment. Ammonite gets there through fansi
 (`LightCyan`/`LightRed`/`LightYellow`/`LightBlue`/`LightGreen`), which emits
 the same bright codes but closes each span with `\e[39m` instead of leaving
 the color sticky the way the bash/zsh strings do — same result on screen.
 
-All four resolve the branch identically: `git rev-parse --abbrev-ref HEAD`,
-falling back to `git rev-parse --short HEAD` when that returns the literal
-`HEAD`, so a detached HEAD reads `(abc1234)` everywhere and a directory
-outside any repo shows no segment at all. bash/zsh used to pipe `git branch`
-through sed, which cost a second process, scaled with the branch count, and
-printed `((HEAD detached at abc1234))` — don't reintroduce it.
+bash and zsh share one `prompt.sh`: one `git_branch`, one list of colors, one
+prompt string. Only the zero-width markers and the user/dir codes differ per
+shell. `git_branch` lives there and nowhere else, so if the file is missing the
+shell keeps its default prompt instead of calling a function that doesn't
+exist. It is sourced first in both rc files: git is only needed when the prompt
+is drawn, and Starship, if boy has it installed, replaces this prompt on
+purpose.
 
-The shells keep their own copy of `git_branch` rather than sharing one from
-`cli/.clirc`, because that file is sourced conditionally (`[ -f ~/.clirc ]`)
-and a machine without it would leave the prompt calling a function that
-doesn't exist. The two copies must stay byte-identical; nothing checks
-this automatically, so diff them after an edit.
+The branch comes from `git branch --show-current`, or `git rev-parse --short
+HEAD` when that is empty, so a detached HEAD reads `(abc1234)`, a new repo
+without commits still shows its branch, and a directory outside any repo shows
+no segment. pwsh and Ammonite still use `git rev-parse --abbrev-ref HEAD`,
+which shows nothing in a repo without commits. In zsh a `%` in a branch name is
+doubled, or the prompt would read it as a code. Don't pipe `git branch` through
+sed: it costs a second process and scales with the branch count.
 
 **Escapes must be marked zero-width.** bash wraps every sequence in
 `\[ \]`, zsh in `%{ %}`. These tell readline/zle the bytes occupy no
@@ -90,10 +94,9 @@ TERM advertising only 8 colors (`xterm`, `linux`, `xterm-color`) every index
 ≥ 8 degrades to `\e[39m` — default foreground — and the prompt renders
 colorless, while bash's hardcoded bytes stay colored. Verified across
 `xterm-256color`/`xterm`/`screen`/`linux`/`dumb`: the literal form emits
-identical bytes under all of them. The `$'...'` quoting expands `\e` once at
-assignment while leaving `$(git_branch)` for `PROMPT_SUBST` to run per
-redraw — don't switch it to double quotes, which would freeze the branch at
-shell start.
+identical bytes under all of them. In `prompt.sh` `$(git_branch)` is kept in
+single quotes so it reaches the prompt as text and runs on every redraw —
+double quotes there would freeze the branch at shell start.
 
 **Color mapping** (pwsh shipped the wrong shade here twice — check this
 when touching any prompt color): bash's bright codes (`\e[0;9Xm`) and zsh's
@@ -116,7 +119,7 @@ maps to `Dark*`. Git branch is bright blue everywhere: `\e[0;94m` / `%F{12}`
   https://www.bash2zsh.com/zsh_refcard/refcard.pdf
 - **Bash**: portable, quoted, `[ ]`/`[[ ]]`.
   https://www.gnu.org/savannah-checkouts/gnu/bash/manual/bash.html
-  `.bash_profile` only sources `.bashrc` — all logic lives in `.bashrc`
+  `.bash_profile` only sources `.bashrc`, which only sources shared files
   (login shells don't read `.bashrc` on their own; see below).
 - **Ammonite**: idiomatic Scala, https://ammonite.io/#Ammonite-REPL.
   `predef.sc` runs on every REPL start — keep it fast/side-effect-light.
@@ -133,7 +136,10 @@ maps to `Dark*`. Git branch is bright blue everywhere: `\e[0;94m` / `%F{12}`
 Login shells (Terminal.app, TTY, `bash -l`) read `.bash_profile`, not
 `.bashrc`; non-login interactive shells read only `.bashrc`.
 `.bash_profile` sources `.bashrc` so both get the same prompt/functions.
-Keep all logic in `.bashrc`.
+
+Neither `.bashrc` nor `.zshrc` holds logic: both are the same list of guarded
+`source` lines. Order: prompt, secrets, `path.sh`, boy, `.clirc`, `aliases.sh`.
+PATH and boy come before anything that checks `command -v`.
 
 ## cli/.clirc — modern CLI tooling
 
@@ -181,7 +187,7 @@ lives in `.clirc` itself, above the exports. **These are palette indices,
 never RGB or hex.** That's what makes the tools track the terminal theme the
 same way `%F{11}` does; hardcoding `38;2;r;g;b` anywhere here would freeze
 one tool against a moving background. The prompt palette and this table are
-one design — change the prompt in `bash/.bashrc` + `zsh/.zshrc` +
+one design — change the prompt in `shell/.config/shell/prompt.sh` +
 `pwsh/.config/powershell/profile.ps1` and update the `.clirc` table in the same commit.
 
 Each tool needs a different mechanism, and only one of the four is a
@@ -231,10 +237,8 @@ didn't win. Back up first, then merge anything machine-specific by hand.
 There is no test suite. Check syntax:
 
 ```bash
-for f in bash/.bashrc bash/.bash_profile cli/.clirc shell/.config/shell/aliases.sh; do bash -n "$f"; done
-zsh -n zsh/.zshrc
-zsh -n cli/.clirc
-zsh -n shell/.config/shell/aliases.sh
+for f in bash/.bashrc bash/.bash_profile cli/.clirc shell/.config/shell/*.sh; do bash -n "$f"; done
+for f in zsh/.zshrc cli/.clirc shell/.config/shell/*.sh; do zsh -n "$f"; done
 ```
 
 ```bash
@@ -245,5 +249,5 @@ if ($e.Count -eq 0) { "OK" } else { $e }'
 
 After touching a prompt, also check by hand what has broken here before:
 colors matching across shells, escapes marked zero-width, no `%F{n}` in the
-zsh prompt, identical `git_branch` copies, and a directory with a dotfile name
+zsh prompt, and a directory with a dotfile name
 (`.dotfiles`) showing up in the prompt.

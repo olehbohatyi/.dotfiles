@@ -23,7 +23,7 @@ bash/    .bash_profile, .bashrc
 zsh/     .zshrc
 pwsh/    .config/powershell/profile.ps1
 git/     .config/git/ — config, and the aliases it includes
-shell/   .config/shell/aliases.sh — shell aliases, shared by bash+zsh
+shell/   .config/shell/ — shared by bash+zsh: prompt.sh, path.sh, aliases.sh
 cli/     .clirc — modern CLI tool integration, shared by bash+zsh
          .ripgreprc — ripgrep colors (rg has no color env var)
 moy/     .config/moy/moy.toml — moy's own config
@@ -64,7 +64,7 @@ ln -s ~/.dotfiles/zsh/.zshrc ~/.zshrc
 mkdir -p ~/.config/git ~/.config/shell
 ln -s ~/.dotfiles/git/.config/git/config ~/.config/git/config
 ln -s ~/.dotfiles/git/.config/git/aliases ~/.config/git/aliases
-ln -s ~/.dotfiles/shell/.config/shell/aliases.sh ~/.config/shell/aliases.sh
+ln -s ~/.dotfiles/shell/.config/shell/*.sh ~/.config/shell/
 ln -s ~/.dotfiles/cli/.clirc ~/.clirc
 ln -s ~/.dotfiles/cli/.ripgreprc ~/.ripgreprc
 ```
