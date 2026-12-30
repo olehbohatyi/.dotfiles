@@ -152,7 +152,7 @@ needed.
 | Tool | Alias / integration | Example commands |
 |---|---|---|
 | [`bat`](https://github.com/sharkdp/bat) | `cat` / `c` → `bat` | `cat file.rs` / `c file.rs` — syntax-highlighted view (via the alias)<br>`bat -A file.txt` — show non-printable characters<br>`git diff \| bat` — colorized diff paging |
-| [`eza`](https://github.com/eza-community/eza) | `ls` / `ll` / `la` / `lt` | `ls` — icons + colors (`eza --icons`)<br>`ll` — long listing with git status (`eza -la --icons --git`)<br>`lt` — 2-level tree view (`eza --tree --icons --level=2`) |
+| [`eza`](https://github.com/eza-community/eza) | `ls` / `ll` / `la` / `lt` | `ls` — colors (`eza`)<br>`ll` — long listing with git status (`eza -la --git`)<br>`lt` — 2-level tree view (`eza --tree --level=2`) |
 | [`fd`](https://github.com/sharkdp/fd) | `f` → `fd --hidden` (`fdfind` on Debian/Ubuntu) | `f pattern` — find files/dirs matching pattern, hidden ones too<br>`f -e md` — find by extension<br>`f -t d node_modules` — find directories only |
 | [`ripgrep`](https://github.com/BurntSushi/ripgrep) | `r` → `rg` | `r "TODO"` — recursive search from here<br>`r -i "error" src/` — case-insensitive, scoped to a dir<br>`r -l "foo"` — list matching filenames only |
 | [`zoxide`](https://github.com/ajeetdsouza/zoxide) | adds `z`, started by boy | `z dotfiles` — jump to the best match for "dotfiles"<br>`z foo bar` — match on multiple terms<br>`z -` — jump back to the previous directory |

@@ -37,8 +37,8 @@
 export EZA_COLORS='ur=93:uw=91:ux=92:ue=92:gr=93:gw=91:gx=92:tr=93:tw=91:tx=92:sn=96:sb=36:uu=91:un=90:gu=91:gn=90:da=94:xx=90:hd=96:lp=96:bO=91:ga=92:gm=93:gd=91:gv=94:gt=96'
 
 if command -v eza >/dev/null 2>&1; then
-  alias ls='eza --icons'
-  alias ll='eza -la --icons --git'
-  alias la='eza -a --icons'
-  alias lt='eza --tree --icons --level=2'
+  alias ls='eza'
+  alias ll='eza -la --git'
+  alias la='eza -a'
+  alias lt='eza --tree --level=2'
 fi
