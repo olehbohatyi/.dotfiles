@@ -6,8 +6,8 @@ Guidance for agents/contributors working in this repo.
 
 Personal dotfiles: shell/REPL config for Bash, Zsh, PowerShell, and
 Ammonite, symlinked into `$HOME`. No application code, no installer and no
-test suite — only startup scripts. For now it is a plain dotfiles repo; it
-will be managed with [moy](https://github.com/olehbohatyi/moy).
+test suite — only startup scripts. Managed with
+[moy](https://github.com/olehbohatyi/moy).
 
 ## Layout
 

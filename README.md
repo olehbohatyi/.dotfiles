@@ -4,8 +4,10 @@ My shell config for Bash, Zsh, PowerShell (Windows PowerShell 5.1 and
 PowerShell 7+), and the Ammonite Scala REPL. One prompt shape and color
 scheme across all of them, symlinked from this repo into `$HOME`.
 
-For now this is a plain dotfiles repo with no installer. It will be managed
-with [moy](https://github.com/olehbohatyi/moy), my small dotfiles manager.
+> These dotfiles are for me. This README is for me with amnesia.
+
+Managed with [moy](https://github.com/olehbohatyi/moy), my small dotfiles
+manager.
 
 ```
 λ username: .dotfiles (main) ∫
@@ -37,19 +39,35 @@ reasoning behind the layout.
 
 ## Installing
 
-```bash
-git clone git@github.com:olehbohatyi/.dotfiles.git ~/.dotfiles
-```
+### On a new Mac
 
-### With moy
-
-Install [moy](https://github.com/olehbohatyi/moy), then:
+[boy](https://github.com/olehbohatyi/boy) installs programs,
+[moy](https://github.com/olehbohatyi/moy) links these files. Both are for
+Intel Macs only, for now.
 
 ```bash
-moy c ~/.dotfiles   # use this folder
+# 1. boy. It offers to add a line to ~/.zshrc: press Enter for no, these
+#    dotfiles already have it.
+curl -fsSL https://github.com/olehbohatyi/boy/raw/main/install.sh | sh
+#    Turn boy on in this window only. New ones get it from the dotfiles.
+source ~/.boy/init.sh
+
+# 2. git and moy. Set your name and email now, before the dotfiles are
+#    attached: then git keeps them in ~/.gitconfig, not in this repo.
+boy i git moy
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+
+# 3. These dotfiles.
+git clone https://github.com/olehbohatyi/.dotfiles.git ~/.dotfiles
+moy c ~/.dotfiles
 moy a --dry-run     # see what would happen
 moy a               # attach everything, or one package: moy a zsh
 ```
+
+Open a new terminal. Then add the programs you want, for example
+`boy i bat fd ripgrep zoxide`: their aliases and settings are already here and
+turn on by themselves.
 
 If a file is already there, `moy` asks before touching it. See its README for
 the details.
@@ -91,12 +109,9 @@ them back.
 
 Git reads `~/.config/git/config` on its own, and that file includes the
 aliases, so linking both files is enough. Your name, email and signing config
-stay in `~/.gitconfig`, outside this repo. On a new machine create that file
-first, otherwise `git config --global` writes them into the repo's `config`:
-
-```bash
-touch ~/.gitconfig
-```
+stay in `~/.gitconfig`, outside this repo. On a new machine set them before
+linking these files, as in [Installing](#on-a-new-mac): without `~/.gitconfig`,
+`git config --global` writes them into the repo's `config`.
 
 `shell/.config/shell/aliases.sh` also aliases the base command itself: `g` → `git`. It's a
 separate mechanism (a shell alias, not a git alias) so the two combine —
