@@ -17,7 +17,8 @@ amm/     .ammonite/ — Ammonite predef: helper.sc, import.sc, predef.sc
 bash/    .bash_profile, .bashrc
 zsh/     .zshrc
 pwsh/    .config/powershell/profile.ps1
-git/     .aliases — included from ~/.gitconfig via include.path
+git/     .config/git/ — config (read by git natively) + aliases it includes
+shell/   .config/shell/aliases.sh — shell aliases, sourced by bash+zsh
 cli/     .clirc — modern CLI tool integration, sourced by bash+zsh
          .ripgreprc — rg colors, loaded via RIPGREP_CONFIG_PATH
 moy/     .config/moy/moy.toml — moy's own config
@@ -31,9 +32,10 @@ belongs at that identical path under `$HOME`.
 `$PROFILE.CurrentUserAllHosts` resolves elsewhere, per edition and with
 Documents-folder redirection, so ask `$PROFILE` there; never hardcode it.
 
-`git/.aliases` is an include fragment (`git config --global include.path
-~/.aliases`), not a full `.gitconfig` — never let it own
-`user.name`/`user.email`/signing config.
+`git/.config/git/config` is read by git natively, before `~/.gitconfig`, and
+includes `aliases` by relative path. Never let either file own
+`user.name`/`user.email`/signing config: those stay in `~/.gitconfig`. That
+file must exist, or `git config --global` writes into the repo's `config`.
 
 ## The shared prompt
 
@@ -138,13 +140,10 @@ Keep all logic in `.bashrc`.
 Sourced from both `bash/.bashrc` and `zsh/.zshrc` (guarded by `[ -f
 ~/.clirc ]`, since not every machine has it linked). Wires in
 bat/eza/fd/rg/zoxide as aliases or `eval`'d shell-init output, plus
-single-letter shortcuts for the base commands themselves: `g`/`c`/`f`/`r`
-for git/bat/fd/rg. Every block is gated on `command -v <tool>` so a machine
+single-letter shortcuts for the base commands themselves: `c`/`f`/`r`
+for bat/fd/rg. Every block is gated on `command -v <tool>` so a machine
 missing any of them just skips that line instead of breaking the shell —
 this file should never be the reason a fresh clone's shell fails to start.
-
-The `g` alias is a plain shell alias for `git`, distinct from `git/.aliases`
-(those are `git <alias>` subcommands) — they combine, e.g. `g aa`.
 
 Debian/Ubuntu package `bat` and `fd` under different binary names
 (`batcat`, `fdfind`) to avoid clashing with unrelated existing packages.
@@ -156,6 +155,18 @@ zoxide needs to know which shell it's initializing for (`zoxide init bash`
 vs `zoxide init zsh`). Since this file is shared, it branches on
 `$ZSH_VERSION`/`$BASH_VERSION` once at the top rather than duplicating the
 file per shell.
+
+## shell/.config/shell/aliases.sh
+
+Shell aliases, moving here from `.clirc` one program at a time (`g` so far).
+Sourced last in both rc files so `command -v` sees everything on PATH. Every
+program's alias is gated on `command -v`, git included. `g` is a shell alias
+for `git`, distinct from `git/.config/git/aliases` (those are `git <alias>`
+subcommands) — they combine, e.g. `g aa`.
+
+Every git alias also gets a one-word shell form (`git st` → `gst`), generated
+at startup from the names in `~/.config/git/aliases`. Never list them by hand
+here: add the alias to the git file and both forms appear.
 
 ## Unified tool colors
 
@@ -215,9 +226,10 @@ didn't win. Back up first, then merge anything machine-specific by hand.
 There is no test suite. Check syntax:
 
 ```bash
-bash -n bash/.bashrc bash/.bash_profile cli/.clirc
+for f in bash/.bashrc bash/.bash_profile cli/.clirc shell/.config/shell/aliases.sh; do bash -n "$f"; done
 zsh -n zsh/.zshrc
 zsh -n cli/.clirc
+zsh -n shell/.config/shell/aliases.sh
 ```
 
 ```bash

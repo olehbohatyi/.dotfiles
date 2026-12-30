@@ -100,7 +100,9 @@ touch ~/.gitconfig
 
 `shell/.config/shell/aliases.sh` also aliases the base command itself: `g` → `git`. It's a
 separate mechanism (a shell alias, not a git alias) so the two combine —
-`g aa`, `g st`, `g f` (fetch) all work.
+`g aa`, `g st`, `g f` (fetch) all work. Every git alias also works as one
+word: `gst`, `gaa`, `gcm "message"`. Those are generated from the git file when
+the shell starts, so a new git alias gets its `g` form by itself.
 
 ## Modern CLI tools
 
