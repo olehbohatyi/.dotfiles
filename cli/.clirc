@@ -2,11 +2,6 @@
 # .bashrc and .zshrc). Everything here is guarded by `command -v` so a
 # machine missing any of these tools just skips that block instead of
 # breaking the shell — install them whenever you get to it.
-#
-# Also adds single-letter shortcuts for the most-typed commands: f.
-#
-# Debian/Ubuntu package fd under a different binary name (to avoid clashing
-# with an unrelated existing package), so both are checked: fd -> fdfind.
 
 # ---------------------------------------------------------------------------
 # Unified colors
@@ -29,18 +24,15 @@
 # change this table with it.
 #
 # Unlike the aliases below these are plain env vars, so they need no
-# `command -v` guard — an LS_COLORS with nothing installed to read it costs
+# `command -v` guard — an EZA_COLORS with nothing installed to read it costs
 # nothing.
 
-# Read by fd, GNU ls, and eza (as the base layer under EZA_COLORS).
-export LS_COLORS='di=93:ln=96:or=91:mi=91:ex=92:fi=0:pi=94:so=94:bd=94:cd=94:su=91:sg=91:tw=91:ow=91:st=94'
-
-# eza's own keys, layered on top of LS_COLORS: permission bits, size, owner,
+# eza's own keys, layered on top of LS_COLORS from env.sh: permission bits, size, owner,
 # date, punctuation, and the --git status column. The git letters keep their
 # conventional meanings (new=green, modified=yellow, deleted=red) while still
 # staying inside the five prompt colors.
 # Note eza's `tw` here means "other-write permission bit" — unrelated to the
-# `tw` in LS_COLORS above ("sticky and other-writable dir"). Separate
+# `tw` in LS_COLORS ("sticky and other-writable dir"). Separate
 # namespaces that happen to collide by name.
 export EZA_COLORS='ur=93:uw=91:ux=92:ue=92:gr=93:gw=91:gx=92:tr=93:tw=91:tx=92:sn=96:sb=36:uu=91:un=90:gu=91:gn=90:da=94:xx=90:hd=96:lp=96:bO=91:ga=92:gm=93:gd=91:gv=94:gt=96'
 
@@ -49,15 +41,4 @@ if command -v eza >/dev/null 2>&1; then
   alias ll='eza -la --icons --git'
   alias la='eza -a --icons'
   alias lt='eza --tree --icons --level=2'
-fi
-
-# fd is deliberately NOT aliased over find: unlike bat/eza (drop-in output
-# upgrades), it ships a simplified CLI that isn't flag-compatible with the
-# original. Use fd directly instead — f below is just a shorter name for it.
-if command -v fdfind >/dev/null 2>&1 && ! command -v fd >/dev/null 2>&1; then
-  alias fd='fdfind'
-fi
-
-if command -v fd >/dev/null 2>&1 || command -v fdfind >/dev/null 2>&1; then
-  alias f='fd'
 fi

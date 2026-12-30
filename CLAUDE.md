@@ -22,6 +22,7 @@ shell/   .config/shell/ — shared by bash+zsh, sourced from both rc files:
          prompt.sh, path.sh, env.sh, aliases.sh
 bat/     .config/bat/ — config, and two themes in the prompt's colors
 ripgrep/ .config/ripgrep/config — rg colors, loaded via RIPGREP_CONFIG_PATH
+fd/      .config/fd/ignore — read by fd natively, for every search
 cli/     .clirc — modern CLI tool integration, sourced by bash+zsh
 moy/     .config/moy/moy.toml — moy's own config
 ```
@@ -146,17 +147,14 @@ PATH and boy come before anything that checks `command -v`.
 ## cli/.clirc — modern CLI tooling
 
 Going away: each program moves to its own config file and `aliases.sh`, one at
-a time (bat, zoxide and ripgrep are done), and the file is deleted at the end.
+a time (only eza is left), and the file is deleted at the end.
 Add nothing here.
 
 Sourced from both `bash/.bashrc` and `zsh/.zshrc` (guarded by `[ -f
 ~/.clirc ]`, since not every machine has it linked). Wires in
-eza/fd as aliases, plus the single-letter `f` for fd. Every block is gated on `command -v <tool>` so a machine
-missing any of them just skips that line instead of breaking the shell —
+eza's colors and aliases. The aliases are gated on `command -v eza`, so a
+machine without it just skips them instead of breaking the shell —
 this file should never be the reason a fresh clone's shell fails to start.
-
-Debian/Ubuntu package `fd` as `fdfind` to avoid clashing with an unrelated
-existing package, so `.clirc` checks both names.
 
 Programs that need `eval "$(... init <shell>)"`, like zoxide, are not started
 here or in any other file of this repo: boy writes that line to its own
@@ -171,11 +169,19 @@ that finds its own config file, like bat or git, gets no line here.
 config rg still searches, but prints an error on every run, so an unguarded
 export would be noise on any machine that hasn't linked `ripgrep` yet. Keep the `[ -f ]` test.
 
+`LS_COLORS` is shared by fd and eza, so a change shows in both.
+
 ## shell/.config/shell/aliases.sh
 
 Shell aliases, moving here from `.clirc` one program at a time (git, boy, moy,
-bat and ripgrep so far). `r` is only a short name: never alias `rg` over `grep`,
-its options are different.
+bat, ripgrep and fd so far). `r` and `f` are only short names: never alias `rg`
+over `grep` or `fd` over `find`, their options are different.
+
+`f` adds `--hidden`, because almost everything in this repo is under a dot name
+and plain `fd` finds nothing here. `fd/.config/fd/ignore` keeps `.git/` out of
+the results. Debian and Ubuntu call the program `fdfind`, so both names are
+checked.
+
 Sourced last in both rc files so `command -v` sees everything on PATH. Every
 program's alias is gated on `command -v`, git included. `g` is a shell alias
 for `git`, distinct from `git/.config/git/aliases` (those are `git <alias>`
@@ -191,7 +197,7 @@ means one more letter in the list and in the comment above it.
 
 ## Unified tool colors
 
-`.clirc` themes eza/fd, and the configs of bat and ripgrep follow it, onto the same five bright-ANSI slots as the
+`.clirc` themes eza, `env.sh` themes fd, and the configs of bat and ripgrep follow, onto the same five bright-ANSI slots as the
 prompt (9 red, 10 green, 11 yellow, 12 blue, 14 cyan) — the palette table
 lives in `.clirc` itself, above the exports. **These are palette indices,
 never RGB or hex.** That's what makes the tools track the terminal theme the

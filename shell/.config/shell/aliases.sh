@@ -45,3 +45,13 @@ fi
 if command -v rg >/dev/null 2>&1; then
   alias r='rg'
 fi
+
+# --- fd: find files by name ---
+# f   search in this folder and below, hidden files too
+# On Debian and Ubuntu the program is called fdfind.
+if command -v fd >/dev/null 2>&1; then
+  alias f='fd --hidden'
+elif command -v fdfind >/dev/null 2>&1; then
+  alias fd='fdfind'
+  alias f='fdfind --hidden'
+fi

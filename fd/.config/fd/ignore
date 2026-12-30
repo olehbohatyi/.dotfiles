@@ -1,0 +1,2 @@
+# Never searched by fd, in any folder. Same format as .gitignore.
+.git/

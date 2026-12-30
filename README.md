@@ -29,6 +29,7 @@ shell/   .config/shell/ — shared by bash+zsh: prompt.sh, path.sh, env.sh,
          aliases.sh
 bat/     .config/bat/ — config, and two themes in the prompt's colors
 ripgrep/ .config/ripgrep/config — search colors
+fd/      .config/fd/ignore — what fd never searches
 cli/     .clirc — modern CLI tool integration, shared by bash+zsh
 moy/     .config/moy/moy.toml — moy's own config
 ```
@@ -90,6 +91,8 @@ ln -s ~/.dotfiles/bat/.config/bat/config ~/.config/bat/config
 ln -s ~/.dotfiles/bat/.config/bat/themes/*.tmTheme ~/.config/bat/themes/
 mkdir -p ~/.config/ripgrep
 ln -s ~/.dotfiles/ripgrep/.config/ripgrep/config ~/.config/ripgrep/config
+mkdir -p ~/.config/fd
+ln -s ~/.dotfiles/fd/.config/fd/ignore ~/.config/fd/ignore
 ln -s ~/.dotfiles/cli/.clirc ~/.clirc
 ```
 
@@ -150,7 +153,7 @@ needed.
 |---|---|---|
 | [`bat`](https://github.com/sharkdp/bat) | `cat` / `c` → `bat` | `cat file.rs` / `c file.rs` — syntax-highlighted view (via the alias)<br>`bat -A file.txt` — show non-printable characters<br>`git diff \| bat` — colorized diff paging |
 | [`eza`](https://github.com/eza-community/eza) | `ls` / `ll` / `la` / `lt` | `ls` — icons + colors (`eza --icons`)<br>`ll` — long listing with git status (`eza -la --icons --git`)<br>`lt` — 2-level tree view (`eza --tree --icons --level=2`) |
-| [`fd`](https://github.com/sharkdp/fd) | `f` (normalized from `fdfind` on Debian/Ubuntu) | `f pattern` — find files/dirs matching pattern<br>`f -e md` — find by extension<br>`f -t d node_modules` — find directories only |
+| [`fd`](https://github.com/sharkdp/fd) | `f` → `fd --hidden` (`fdfind` on Debian/Ubuntu) | `f pattern` — find files/dirs matching pattern, hidden ones too<br>`f -e md` — find by extension<br>`f -t d node_modules` — find directories only |
 | [`ripgrep`](https://github.com/BurntSushi/ripgrep) | `r` → `rg` | `r "TODO"` — recursive search from here<br>`r -i "error" src/` — case-insensitive, scoped to a dir<br>`r -l "foo"` — list matching filenames only |
 | [`zoxide`](https://github.com/ajeetdsouza/zoxide) | adds `z`, started by boy | `z dotfiles` — jump to the best match for "dotfiles"<br>`z foo bar` — match on multiple terms<br>`z -` — jump back to the previous directory |
 
