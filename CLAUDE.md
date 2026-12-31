@@ -24,6 +24,7 @@ bat/     .config/bat/ — config, and two themes in the prompt's colors
 ripgrep/ .config/ripgrep/config — rg colors, loaded via RIPGREP_CONFIG_PATH
 fd/      .config/fd/ignore — read by fd natively, for every search
 lsd/     .config/lsd/ — config.yaml (columns, date), colors.yaml
+starship/ .config/starship.toml — the shared prompt, for Starship
 moy/     .config/moy/moy.toml — moy's own config
 ```
 
@@ -72,7 +73,8 @@ shell. `git_branch` lives there and nowhere else, so if the file is missing the
 shell keeps its default prompt instead of calling a function that doesn't
 exist. `rc.sh` sources it first: git is only needed when the prompt
 is drawn, and Starship, if boy has it installed, replaces this prompt on
-purpose.
+purpose. `starship/.config/starship.toml` draws the same shape and colors, so
+change it together with the others; only the root variant is simpler there.
 
 In all four the branch comes from `git branch --show-current`, or `git rev-parse --short
 HEAD` when that is empty, so a detached HEAD reads `(abc1234)`, a new repo

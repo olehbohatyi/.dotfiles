@@ -23,6 +23,7 @@ bat/     .config/bat/ — config, and two themes in the prompt's colors
 ripgrep/ .config/ripgrep/config — search colors
 fd/      .config/fd/ignore — what fd never searches
 lsd/     .config/lsd/ — columns of the long view, and their colors
+starship/ .config/starship.toml — the same prompt, drawn by Starship
 moy/     .config/moy/moy.toml — moy's own config
 ```
 

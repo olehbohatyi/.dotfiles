@@ -1,0 +1,29 @@
+# The prompt of these dotfiles, drawn by Starship:  λ user: dir (branch) ∫
+# Same shape and colors as in ~/.config/shell/prompt.sh, which works without it.
+
+format = "[λ ](bright-cyan)$username$directory$git_branch$git_commit [∫](bright-green) "
+add_newline = false
+
+[username]
+show_always = true
+style_user = "bright-red"
+style_root = "red"
+format = "[$user]($style)[: ](bright-cyan)"
+
+# Only the name of the folder, not the whole path
+[directory]
+truncation_length = 1
+truncate_to_repo = false
+style = "bright-yellow"
+format = "[$path]($style)"
+
+[git_branch]
+only_attached = true
+style = "bright-blue"
+format = "[ \\($branch\\)]($style)"
+
+# The short commit instead of the branch, on a detached HEAD
+[git_commit]
+tag_disabled = true
+style = "bright-blue"
+format = "[ \\($hash\\)]($style)"
