@@ -1,0 +1,17 @@
+# No icons: they need a special font. Colors come from colors.yaml.
+icons:
+  when: never
+color:
+  theme: custom
+
+# Columns of the long view, `lsd -l`
+blocks:
+  - permission
+  - size
+  - user
+  - date
+  - name
+size: short
+# \e[94m is the exact color of the git branch in the prompt. colors.yaml can't
+# give it: lsd writes its blue as another code, darker in Terminal.app.
+date: "+\e[94m%d %b %H:%M"

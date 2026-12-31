@@ -23,6 +23,7 @@ shell/   .config/shell/ — shared by bash+zsh, sourced from both rc files:
 bat/     .config/bat/ — config, and two themes in the prompt's colors
 ripgrep/ .config/ripgrep/config — rg colors, loaded via RIPGREP_CONFIG_PATH
 fd/      .config/fd/ignore — read by fd natively, for every search
+lsd/     .config/lsd/ — config.yaml (columns, date), colors.yaml
 moy/     .config/moy/moy.toml — moy's own config
 ```
 
@@ -151,7 +152,7 @@ that finds its own config file, like bat or git, gets no line here.
 config rg still searches, but prints an error on every run, so an unguarded
 export would be noise on any machine that hasn't linked `ripgrep` yet. Keep the `[ -f ]` test.
 
-`LS_COLORS` is shared by fd and eza, so a change shows in both.
+`LS_COLORS` is shared by fd and lsd, so a change shows in both.
 
 Programs that need `eval "$(... init <shell>)"`, like zoxide, are not started
 here or in any other file of this repo: boy writes that line to its own
@@ -182,7 +183,7 @@ means one more letter in the list and in the comment above it.
 
 ## Unified tool colors
 
-eza and fd (through `env.sh`), bat and ripgrep (through their own configs) use
+fd (through `env.sh`), lsd (both), bat and ripgrep (their own configs) use
 the same five bright-ANSI slots as the prompt: 9 red, 10 green, 11 yellow, 12
 blue, 14 cyan. The table of what each color means is in `README.md`. **These are palette indices,
 never RGB or hex.** That's what makes the tools track the terminal theme the
@@ -190,18 +191,19 @@ same way `%F{11}` does; hardcoding `38;2;r;g;b` anywhere here would freeze
 one tool against a moving background. The prompt palette and this table are
 one design — change the prompt in `shell/.config/shell/prompt.sh` +
 `pwsh/.config/powershell/profile.ps1` and update `env.sh`,
-the bat and ripgrep configs and the README table in the same commit.
+the bat, lsd and ripgrep configs and the README table in the same commit.
 
 Each tool needs a different mechanism, and only one of the four is a
 straightforward env var:
 
 - **fd** reads `LS_COLORS` (so does GNU `ls`; BSD `ls` on macOS wants
   `LSCOLORS`, a different format, and is left alone because `ls` is aliased
-  to eza anyway).
-- **eza** reads `LS_COLORS` as a base, then `EZA_COLORS` for the columns
-  only it has. Watch out: `tw` exists in *both* with unrelated meanings —
-  "other-writable dir" in `LS_COLORS`, "other-write permission bit" in
-  `EZA_COLORS`.
+  to lsd anyway).
+- **lsd** reads `LS_COLORS` for file names and `colors.yaml` for the other
+  columns. The date is the exception: its color is the `\e[94m` inside the date
+  format in `config.yaml`. lsd writes palette colors as `38;5;12`, and
+  Terminal.app shows that darker than the `94` of the git branch in the prompt.
+  The format needs double quotes, and the code also ends up in piped output.
 - **bat** ignores env colors, and its own `ansi` theme uses the standard
   colors, not the bright ones of the prompt. So it has its own themes in
   `bat/.config/bat/themes/`: `lambda` (default) and `prompt`. They use all eight

@@ -30,6 +30,7 @@ shell/   .config/shell/ — shared by bash+zsh: prompt.sh, path.sh, env.sh,
 bat/     .config/bat/ — config, and two themes in the prompt's colors
 ripgrep/ .config/ripgrep/config — search colors
 fd/      .config/fd/ignore — what fd never searches
+lsd/     .config/lsd/ — columns of the long view, and their colors
 moy/     .config/moy/moy.toml — moy's own config
 ```
 
@@ -68,7 +69,7 @@ moy a               # attach everything, or one package: moy a zsh
 ```
 
 Open a new terminal. Then add the programs you want, for example
-`boy i bat fd ripgrep zoxide`: their aliases and settings are already here and
+`boy i bat fd lsd ripgrep zoxide`: their aliases and settings are already here and
 turn on by themselves.
 
 If a file is already there, `moy` asks before touching it. See its README for
@@ -92,6 +93,8 @@ mkdir -p ~/.config/ripgrep
 ln -s ~/.dotfiles/ripgrep/.config/ripgrep/config ~/.config/ripgrep/config
 mkdir -p ~/.config/fd
 ln -s ~/.dotfiles/fd/.config/fd/ignore ~/.config/fd/ignore
+mkdir -p ~/.config/lsd
+ln -s ~/.dotfiles/lsd/.config/lsd/*.yaml ~/.config/lsd/
 ```
 
 For Ammonite, link the `.sc` files one by one, not the whole `~/.ammonite`
@@ -144,13 +147,13 @@ Two letters each: the program, then its command. They live in
 `shell/.config/shell/aliases.sh` (sourced by both bash and zsh) wires these in
 *if installed* — nothing breaks if they're not, each one is behind a
 `command -v` check. Install any of these however you like (`brew install
-eza`, `apt install bat`, ...) and restart your shell — no repo changes
+lsd`, `apt install bat`, ...) and restart your shell — no repo changes
 needed.
 
 | Tool | Alias / integration | Example commands |
 |---|---|---|
 | [`bat`](https://github.com/sharkdp/bat) | `cat` / `c` → `bat` | `cat file.rs` / `c file.rs` — syntax-highlighted view (via the alias)<br>`bat -A file.txt` — show non-printable characters<br>`git diff \| bat` — colorized diff paging |
-| [`eza`](https://github.com/eza-community/eza) | `ls` / `ll` / `la` / `lt` | `ls` — colors (`eza`)<br>`ll` — long listing with git status (`eza -la --git`)<br>`lt` — 2-level tree view (`eza --tree --level=2`) |
+| [`lsd`](https://github.com/lsd-rs/lsd) | `ls` / `ll` / `la` / `lt` | `ls` — colors (`lsd`)<br>`ll` — long listing with git status (`lsd -lA --git`)<br>`lt` — 2-level tree view (`lsd --tree --depth 2`) |
 | [`fd`](https://github.com/sharkdp/fd) | `f` → `fd --hidden` (`fdfind` on Debian/Ubuntu) | `f pattern` — find files/dirs matching pattern, hidden ones too<br>`f -e md` — find by extension<br>`f -t d node_modules` — find directories only |
 | [`ripgrep`](https://github.com/BurntSushi/ripgrep) | `r` → `rg` | `r "TODO"` — recursive search from here<br>`r -i "error" src/` — case-insensitive, scoped to a dir<br>`r -l "foo"` — list matching filenames only |
 | [`zoxide`](https://github.com/ajeetdsouza/zoxide) | adds `z`, started by boy | `z dotfiles` — jump to the best match for "dotfiles"<br>`z foo bar` — match on multiple terms<br>`z -` — jump back to the previous directory |
@@ -173,8 +176,9 @@ They're palette *indices*, not fixed RGB, so they resolve against whatever
 your terminal theme defines — switch terminal themes and the tools move with
 the prompt instead of staying stuck on their own hardcoded colors.
 
-How each tool gets there: `fd` reads `LS_COLORS`; `eza` layers `EZA_COLORS`
-on top for its permission/size/date/git columns; `bat` has two
+How each tool gets there: `fd` and `lsd` read `LS_COLORS` for file
+names; the other columns of `lsd` have their own file,
+`lsd/.config/lsd/colors.yaml`; `bat` has two
 themes in `bat/.config/bat/themes/`, `lambda` by default and `prompt` (if bat stops with an error after an
 update, run `bat cache --build`); `rg` has no color env var at all, so it reads
 `ripgrep/.config/ripgrep/config`, whose path is set in

@@ -1,0 +1,50 @@
+# The bright colors of the shell prompt, as palette numbers:
+#   8 grey, 9 red, 10 green, 11 yellow, 12 blue, 14 cyan
+# File names take their color from LS_COLORS in ~/.config/shell/env.sh.
+
+user: 9
+group: 8
+
+permission:
+  read: 11
+  write: 9
+  exec: 10
+  exec-sticky: 10
+  no-access: 8
+  octal: 14
+  acl: 8
+  context: 8
+
+# Not visible: the date gets its color from the format in config.yaml.
+date:
+  hour-old: 12
+  day-old: 12
+  older: 12
+
+size:
+  none: 8
+  small: 14
+  medium: 14
+  large: 14
+
+inode:
+  valid: 8
+  invalid: 8
+
+links:
+  valid: 8
+  invalid: 8
+
+tree-edge: 8
+
+git-status:
+  default: 8
+  unmodified: 8
+  ignored: 8
+  new-in-index: 10
+  new-in-workdir: 10
+  typechange: 12
+  deleted: 9
+  renamed: 12
+  modified: 11
+  conflicted: 9
