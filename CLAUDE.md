@@ -75,6 +75,9 @@ exist. `rc.sh` sources it first: git is only needed when the prompt
 is drawn, and Starship, if boy has it installed, replaces this prompt on
 purpose. `starship/.config/starship.toml` draws the same shape and colors, so
 change it together with the others; only the root variant is simpler there.
+It also does more than the others, on purpose: `∫` turns red after an error and
+yellow after Ctrl-C, and deep in a git repository the directory reads
+`.dotfiles/…/shell`.
 
 In all four the branch comes from `git branch --show-current`, or `git rev-parse --short
 HEAD` when that is empty, so a detached HEAD reads `(abc1234)`, a new repo

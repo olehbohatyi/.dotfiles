@@ -1,7 +1,7 @@
 # The prompt of these dotfiles, drawn by Starship:  λ user dir (branch) ∫
 # Same shape and colors as in ~/.config/shell/prompt.sh, which works without it.
 
-format = "[λ ](bright-cyan)$username$directory$git_branch$git_commit [∫](bright-green) "
+format = "[λ ](bright-cyan)$username$directory$git_branch$git_commit $status "
 add_newline = false
 
 [username]
@@ -10,12 +10,18 @@ style_user = "bright-red"
 style_root = "red"
 format = "[$user]($style) "
 
-# Only the name of the folder, not the whole path
+# Only the name of the folder. Deep in a git repository also the name of the
+# repository: .dotfiles/…/shell
 [directory]
-truncation_length = 1
-truncate_to_repo = false
+truncation_length = 100
+truncate_to_repo = true
 style = "bright-yellow"
 format = "[$path]($style)"
+substitutions = [
+  { from = "^[~/].*/([^/]+)$", to = "$1", regex = true },
+  { from = "^/([^/]+)$", to = "$1", regex = true },
+  { from = "^([^/~][^/]*)/.+/([^/]+)$", to = "$1/…/$2", regex = true },
+]
 
 [git_branch]
 only_attached = true
@@ -27,3 +33,16 @@ format = "[ \\($branch\\)]($style)"
 tag_disabled = true
 style = "bright-blue"
 format = "[ \\($hash\\)]($style)"
+
+# How the last command ended: green ∫ fine, red ∫ failed, yellow ∫ stopped with
+# Ctrl-C
+[status]
+disabled = false
+map_symbol = true
+format = "$symbol"
+success_symbol = "[∫](bright-green)"
+symbol = "[∫](bright-red)"
+not_executable_symbol = "[∫](bright-red)"
+signal_symbol = "[∫](bright-red)"
+sigint_symbol = "[∫](bright-yellow)"
+not_found_symbol = "[∫](bright-red)"
