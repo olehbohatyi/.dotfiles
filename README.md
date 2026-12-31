@@ -17,8 +17,8 @@ bash/    .bash_profile, .bashrc
 zsh/     .zshrc, .config/zsh/completion.zsh — what Tab suggests
 pwsh/    .config/powershell/profile.ps1
 git/     .config/git/ — config, and the aliases it includes
-shell/   .config/shell/ — shared by bash+zsh: prompt.sh, path.sh, env.sh,
-         aliases.sh
+shell/   .config/shell/ — shared by bash+zsh: rc.sh loads prompt.sh,
+         path.sh, env.sh and aliases.sh
 bat/     .config/bat/ — config, and two themes in the prompt's colors
 ripgrep/ .config/ripgrep/config — search colors
 fd/      .config/fd/ignore — what fd never searches

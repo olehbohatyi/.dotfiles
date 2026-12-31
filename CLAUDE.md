@@ -18,8 +18,8 @@ bash/    .bash_profile, .bashrc
 zsh/     .zshrc, .config/zsh/completion.zsh
 pwsh/    .config/powershell/profile.ps1
 git/     .config/git/ — config (read by git natively) + aliases it includes
-shell/   .config/shell/ — shared by bash+zsh, sourced from both rc files:
-         prompt.sh, path.sh, env.sh, aliases.sh
+shell/   .config/shell/ — shared by bash+zsh: rc.sh, sourced from both rc
+         files, loads prompt.sh, path.sh, env.sh, aliases.sh
 bat/     .config/bat/ — config, and two themes in the prompt's colors
 ripgrep/ .config/ripgrep/config — rg colors, loaded via RIPGREP_CONFIG_PATH
 fd/      .config/fd/ignore — read by fd natively, for every search
@@ -70,7 +70,7 @@ bash and zsh share one `prompt.sh`: one `git_branch`, one list of colors, one
 prompt string. Only the zero-width markers and the user/dir codes differ per
 shell. `git_branch` lives there and nowhere else, so if the file is missing the
 shell keeps its default prompt instead of calling a function that doesn't
-exist. It is sourced first in both rc files: git is only needed when the prompt
+exist. `rc.sh` sources it first: git is only needed when the prompt
 is drawn, and Starship, if boy has it installed, replaces this prompt on
 purpose.
 
@@ -139,11 +139,18 @@ Login shells (Terminal.app, TTY, `bash -l`) read `.bash_profile`, not
 `.bashrc`; non-login interactive shells read only `.bashrc`.
 `.bash_profile` sources `.bashrc` so both get the same prompt/functions.
 
-Neither `.bashrc` nor `.zshrc` holds logic: both are the same list of guarded
-`source` lines. Order: prompt, secrets, `path.sh`, `env.sh`, boy, `aliases.sh`.
-`.zshrc` has one more, `completion.zsh`, between `env.sh` and boy: it needs
-`LS_COLORS` from the first, and what boy starts (zoxide) needs `compinit`.
-PATH and boy come before anything that checks `command -v`.
+Neither `.bashrc` nor `.zshrc` holds logic: each only sources
+`shell/.config/shell/rc.sh`, the one place that lists every other file. A new
+shared file gets its guarded line there, not in the rc files. Order: prompt,
+secrets, `path.sh`, `env.sh`, `completion.zsh`, boy, `aliases.sh`.
+
+- PATH and boy come before anything that checks `command -v`.
+- `completion.zsh` is loaded only in zsh. It needs `LS_COLORS` from `env.sh`,
+  and what boy starts (zoxide) needs its `compinit`.
+- Keep plain `source` lines: inside a function, variables that a sourced file
+  declares would become local.
+- Without `rc.sh` a shell starts bare, without boy on PATH. After adding or
+  renaming files in `shell/`, attach it before opening a new terminal.
 
 ## shell/.config/shell/env.sh
 
@@ -170,7 +177,7 @@ and plain `fd` finds nothing here. `fd/.config/fd/ignore` keeps `.git/` out of
 the results. Debian and Ubuntu call the program `fdfind`, so both names are
 checked.
 
-Sourced last in both rc files so `command -v` sees everything on PATH. Every
+`rc.sh` sources it last so `command -v` sees everything on PATH. Every
 program's alias is gated on `command -v`, git included. `g` is a shell alias
 for `git`, distinct from `git/.config/git/aliases` (those are `git <alias>`
 subcommands) — they combine, e.g. `g aa`.

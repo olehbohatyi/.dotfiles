@@ -1,5 +1,5 @@
 # shellcheck shell=sh
-# Shell aliases shared by bash and zsh, sourced last from .bashrc and .zshrc so
+# Shell aliases shared by bash and zsh, loaded last by rc.sh, so
 # every installed program is already on PATH. An alias for a program is only
 # set when that program is there.
 
