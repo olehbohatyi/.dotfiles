@@ -42,6 +42,6 @@ private def prompt =
   if isRoot then
     s"${Red(user)} ${LightGray(path)}${DarkGray(gitBranch)} ${Red("#")} "
   else
-    s"${LightCyan("λ")} ${LightRed(user)}${LightCyan(":")} ${LightYellow(path)}${LightBlue(gitBranch)} ${LightGreen("∫")} "
+    s"${LightCyan("λ")} ${LightRed(user)} ${LightYellow(path)}${LightBlue(gitBranch)} ${LightGreen("∫")} "
 
 repl.prompt.bind(prompt)

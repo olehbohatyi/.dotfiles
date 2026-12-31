@@ -55,8 +55,7 @@ function prompt {
   }
 
   Write-Host "λ " -NoNewline -ForegroundColor Cyan
-  Write-Host "$script:UserName" -NoNewline -ForegroundColor Red
-  Write-Host ": " -NoNewline -ForegroundColor Cyan
+  Write-Host "$script:UserName " -NoNewline -ForegroundColor Red
   Write-Host $Path -NoNewline -ForegroundColor Yellow
   if ($Branch) { Write-Host " ($Branch)" -NoNewline -ForegroundColor Blue }
   Write-Host " ∫" -NoNewline -ForegroundColor Green

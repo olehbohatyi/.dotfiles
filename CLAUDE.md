@@ -46,7 +46,7 @@ file must exist, or `git config --global` writes into the repo's `config`.
 Same shape and colors in every shell:
 
 ```
-λ <user>: <dir> (<git-branch>) ∫
+λ <user> <dir> (<git-branch>) ∫
 ```
 
 Cyan `λ`, red user, yellow dir, blue git branch, green `∫`. As

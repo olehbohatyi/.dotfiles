@@ -1,4 +1,4 @@
-# The prompt of these dotfiles, drawn by Starship:  λ user: dir (branch) ∫
+# The prompt of these dotfiles, drawn by Starship:  λ user dir (branch) ∫
 # Same shape and colors as in ~/.config/shell/prompt.sh, which works without it.
 
 format = "[λ ](bright-cyan)$username$directory$git_branch$git_commit [∫](bright-green) "
@@ -8,7 +8,7 @@ add_newline = false
 show_always = true
 style_user = "bright-red"
 style_root = "red"
-format = "[$user]($style)[: ](bright-cyan)"
+format = "[$user]($style) "
 
 # Only the name of the folder, not the whole path
 [directory]

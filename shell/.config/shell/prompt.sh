@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# The prompt for bash and zsh:  λ user: dir (branch) ∫
+# The prompt for bash and zsh:  λ user dir (branch) ∫
 # As root it is dimmer:         user dir (branch) #
 
 # " (main)", or the short commit on a detached HEAD, or nothing outside git.
@@ -26,7 +26,7 @@ _set_prompt() {
   local dark_red="${open}31$close" grey="${open}37$close" dim="${open}90$close"
 
   if [ "$(id -u)" -ne 0 ]; then
-    PS1="${cyan}λ ${red}${user}${cyan}: ${yellow}${dir}${blue}${branch} ${green}∫ ${reset}"
+    PS1="${cyan}λ ${red}${user} ${yellow}${dir}${blue}${branch} ${green}∫ ${reset}"
   else
     PS1="${dark_red}${user} ${grey}${dir}${dim}${branch} ${dark_red}# ${reset}"
   fi
