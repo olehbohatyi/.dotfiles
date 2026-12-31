@@ -9,14 +9,6 @@ scheme across all of them, symlinked from this repo into `$HOME`.
 Managed with [moy](https://github.com/olehbohatyi/moy), my small dotfiles
 manager.
 
-```
-λ username: .dotfiles (main) ∫
-```
-
-Cyan `λ`, red username, yellow directory, blue git branch, green `∫`. Same
-shape, same colors, in every shell. Running as root/Administrator switches to
-a dimmer `user dir (branch) #` with a dark-red user, as a "be careful" cue.
-
 ## What's here
 
 ```
