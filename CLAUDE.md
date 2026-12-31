@@ -123,8 +123,10 @@ maps to `Dark*`. Git branch is bright blue everywhere: `\e[0;94m` / `%F{12}`
   https://www.bash2zsh.com/zsh_refcard/refcard.pdf
 - **Bash**: portable, quoted, `[ ]`/`[[ ]]`.
   https://www.gnu.org/savannah-checkouts/gnu/bash/manual/bash.html
-  `.bash_profile` only sources `.bashrc`, which only sources shared files
-  (login shells don't read `.bashrc` on their own; see below).
+  `.bash_profile` only sources `.bashrc` (login shells don't read it on their
+  own; see below). `.bashrc` sources the shared files and holds the one setting
+  that is only for bash: `BASH_SILENCE_DEPRECATION_WARNING`. In `.bash_profile`
+  a plain `bash` would not see it.
 - **Ammonite**: idiomatic Scala, https://ammonite.io/#Ammonite-REPL.
   `predef.sc` runs on every REPL start — keep it fast/side-effect-light.
   `helper.sc`/`import.sc` are opt-in via `$file`. Get a path segment with
