@@ -13,6 +13,9 @@
 # What Tab suggests, zsh only. After env.sh, which has the colors.
 [ -n "${ZSH_VERSION-}" ] && [ -f "$HOME/.config/zsh/completion.zsh" ] && . "$HOME/.config/zsh/completion.zsh"
 
+# The commands you typed, zsh only: how many are kept, search with Up.
+[ -n "${ZSH_VERSION-}" ] && [ -f "$HOME/.config/zsh/history.zsh" ] && . "$HOME/.config/zsh/history.zsh"
+
 # Programs from boy. Before the aliases, which look for programs.
 [ -f "$HOME/.boy/init.sh" ] && . "$HOME/.boy/init.sh"
 [ -f "$HOME/.config/shell/aliases.sh" ] && . "$HOME/.config/shell/aliases.sh"

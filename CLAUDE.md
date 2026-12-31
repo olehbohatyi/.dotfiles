@@ -15,7 +15,7 @@ test suite — only startup scripts. Managed with
 amm/     .ammonite/ — Ammonite predef: helper.sc, import.sc, predef.sc
          .ammonite/.moyignore — keeps Ammonite's runtime files out
 bash/    .bash_profile, .bashrc
-zsh/     .zshrc, .config/zsh/completion.zsh
+zsh/     .zshrc, .config/zsh/ — completion.zsh, history.zsh
 pwsh/    .config/powershell/profile.ps1
 git/     .config/git/ — config (read by git natively) + aliases it includes
 shell/   .config/shell/ — shared by bash+zsh: rc.sh, sourced from both rc
@@ -149,11 +149,13 @@ Login shells (Terminal.app, TTY, `bash -l`) read `.bash_profile`, not
 Neither `.bashrc` nor `.zshrc` holds logic: each only sources
 `shell/.config/shell/rc.sh`, the one place that lists every other file. A new
 shared file gets its guarded line there, not in the rc files. Order: prompt,
-secrets, `path.sh`, `env.sh`, `completion.zsh`, boy, `aliases.sh`.
+secrets, `path.sh`, `env.sh`, `completion.zsh`, `history.zsh`, boy, `aliases.sh`.
 
 - PATH and boy come before anything that checks `command -v`.
 - `completion.zsh` is loaded only in zsh. It needs `LS_COLORS` from `env.sh`,
   and what boy starts (zoxide) needs its `compinit`.
+- `history.zsh` is loaded only in zsh. It uses `INC_APPEND_HISTORY`, not
+  `SHARE_HISTORY`, on purpose: Up must not show commands from another window.
 - Keep plain `source` lines: inside a function, variables that a sourced file
   declares would become local.
 - Without `rc.sh` a shell starts bare, without boy on PATH. After adding or
