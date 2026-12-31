@@ -7,3 +7,15 @@
 
 [push]
 	autoSetupRemote = true    # first push of a new branch just works
+
+[commit]
+	verbose = true            # show the diff while you write the message
+
+[diff]
+	algorithm = histogram     # clearer diffs when code moves around
+
+[merge]
+	conflictStyle = zdiff3    # in a conflict show the original text too
+
+[rerere]
+	enabled = true            # remember how a conflict was solved, reuse it
