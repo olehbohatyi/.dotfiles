@@ -14,7 +14,7 @@ manager.
 ```
 amm/     .ammonite/ — Ammonite REPL predef: helper.sc, import.sc, predef.sc
 bash/    .bash_profile, .bashrc
-zsh/     .zshrc
+zsh/     .zshrc, .config/zsh/completion.zsh — what Tab suggests
 pwsh/    .config/powershell/profile.ps1
 git/     .config/git/ — config, and the aliases it includes
 shell/   .config/shell/ — shared by bash+zsh: prompt.sh, path.sh, env.sh,
@@ -74,6 +74,8 @@ yours away first and merge anything machine-specific afterwards.
 
 ```bash
 ln -s ~/.dotfiles/zsh/.zshrc ~/.zshrc
+mkdir -p ~/.config/zsh
+ln -s ~/.dotfiles/zsh/.config/zsh/completion.zsh ~/.config/zsh/completion.zsh
 mkdir -p ~/.config/git ~/.config/shell
 ln -s ~/.dotfiles/git/.config/git/config ~/.config/git/config
 ln -s ~/.dotfiles/git/.config/git/aliases ~/.config/git/aliases

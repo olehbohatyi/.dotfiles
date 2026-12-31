@@ -15,7 +15,7 @@ test suite — only startup scripts. Managed with
 amm/     .ammonite/ — Ammonite predef: helper.sc, import.sc, predef.sc
          .ammonite/.moyignore — keeps Ammonite's runtime files out
 bash/    .bash_profile, .bashrc
-zsh/     .zshrc
+zsh/     .zshrc, .config/zsh/completion.zsh
 pwsh/    .config/powershell/profile.ps1
 git/     .config/git/ — config (read by git natively) + aliases it includes
 shell/   .config/shell/ — shared by bash+zsh, sourced from both rc files:
@@ -141,6 +141,8 @@ Login shells (Terminal.app, TTY, `bash -l`) read `.bash_profile`, not
 
 Neither `.bashrc` nor `.zshrc` holds logic: both are the same list of guarded
 `source` lines. Order: prompt, secrets, `path.sh`, `env.sh`, boy, `aliases.sh`.
+`.zshrc` has one more, `completion.zsh`, between `env.sh` and boy: it needs
+`LS_COLORS` from the first, and what boy starts (zoxide) needs `compinit`.
 PATH and boy come before anything that checks `command -v`.
 
 ## shell/.config/shell/env.sh
@@ -239,7 +241,7 @@ There is no test suite. Check syntax:
 
 ```bash
 for f in bash/.bashrc bash/.bash_profile shell/.config/shell/*.sh; do bash -n "$f"; done
-for f in zsh/.zshrc shell/.config/shell/*.sh; do zsh -n "$f"; done
+for f in zsh/.zshrc zsh/.config/zsh/*.zsh shell/.config/shell/*.sh; do zsh -n "$f"; done
 ```
 
 ```bash
