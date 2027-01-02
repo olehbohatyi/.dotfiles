@@ -16,6 +16,9 @@
 # The commands you typed, zsh only: how many are kept, search with Up.
 [ -n "${ZSH_VERSION-}" ] && [ -f "$HOME/.config/zsh/history.zsh" ] && . "$HOME/.config/zsh/history.zsh"
 
+# The rest of a command in grey while you type, zsh only, from the history.
+[ -n "${ZSH_VERSION-}" ] && [ -f "$HOME/.config/zsh/suggestions.zsh" ] && . "$HOME/.config/zsh/suggestions.zsh"
+
 # Programs from boy. Before the aliases, which look for programs.
 [ -f "$HOME/.boy/init.sh" ] && . "$HOME/.boy/init.sh"
 [ -f "$HOME/.config/shell/aliases.sh" ] && . "$HOME/.config/shell/aliases.sh"

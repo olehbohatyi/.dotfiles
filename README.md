@@ -14,7 +14,8 @@ manager.
 ```
 amm/     .ammonite/ — Ammonite REPL predef: helper.sc, import.sc, predef.sc
 bash/    .bash_profile, .bashrc
-zsh/     .zshrc, .config/zsh/ — what Tab suggests, history of commands
+zsh/     .zshrc, .config/zsh/ — what Tab suggests, history of commands,
+         grey suggestions while you type
 pwsh/    .config/powershell/profile.ps1
 git/     .config/git/ — config, and the aliases it includes
 shell/   .config/shell/ — shared by bash+zsh: rc.sh loads prompt.sh,
@@ -78,6 +79,8 @@ ln -s ~/.dotfiles/zsh/.zshrc ~/.zshrc
 mkdir -p ~/.config/zsh
 ln -s ~/.dotfiles/zsh/.config/zsh/completion.zsh ~/.config/zsh/completion.zsh
 ln -s ~/.dotfiles/zsh/.config/zsh/history.zsh ~/.config/zsh/history.zsh
+ln -s ~/.dotfiles/zsh/.config/zsh/suggestions.zsh ~/.config/zsh/suggestions.zsh
+ln -s ~/.dotfiles/zsh/.config/zsh/zsh-autosuggestions.zsh ~/.config/zsh/zsh-autosuggestions.zsh
 mkdir -p ~/.config/git ~/.config/shell
 ln -s ~/.dotfiles/git/.config/git/config ~/.config/git/config
 ln -s ~/.dotfiles/git/.config/git/aliases ~/.config/git/aliases
