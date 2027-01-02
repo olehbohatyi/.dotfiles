@@ -22,3 +22,31 @@
 
 [rerere]
 	enabled = true            # remember how a conflict was solved, reuse it
+
+# Colors: the bright ones of the shell prompt, so they follow the terminal theme.
+[color "diff"]
+	meta = brightyellow       # file names
+	frag = brightcyan         # line numbers
+	func = brightblue         # the function around the change
+	old = brightred
+	new = brightgreen
+	commit = brightyellow
+
+[color "status"]
+	added = brightgreen       # goes into the next commit
+	changed = brightyellow    # changed, not staged yet
+	untracked = brightred     # new, git does not know it yet
+	branch = brightblue
+	localBranch = brightblue
+	remoteBranch = brightred
+
+[color "branch"]
+	current = brightgreen
+	local = brightblue
+	remote = brightred
+
+[color "decorate"]
+	HEAD = brightcyan
+	branch = brightblue
+	remoteBranch = brightred
+	tag = brightyellow
