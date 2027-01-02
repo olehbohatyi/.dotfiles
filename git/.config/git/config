@@ -5,6 +5,9 @@
 [include]
 	path = aliases
 
+[core]
+	editor = micro            # Ctrl-S saves, Ctrl-Q closes, no vim
+
 [push]
 	autoSetupRemote = true    # first push of a new branch just works
 
