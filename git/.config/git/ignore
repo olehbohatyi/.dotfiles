@@ -1,0 +1,55 @@
+# Never goes into any git repository on this computer. Git reads this file on
+# its own. What belongs to one project goes into the .gitignore of that project.
+# Lock files (uv.lock, bun.lock, Cargo.lock) are not here: commit them.
+
+# macOS
+.DS_Store
+
+# Passwords and keys
+.env
+.env.local
+.env.*.local
+
+# Editors
+.idea/
+.vscode/
+*.code-workspace
+*.iml
+
+# Logs
+*.log
+
+# Scala: sbt, Metals, Bloop, scala-cli
+target/
+.bloop/
+.bsp/
+.metals/
+.scala-build/
+metals.sbt
+
+# Rust: cargo builds into target/ too, see Scala
+*.rs.bk
+
+# Python, uv
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# JavaScript, TypeScript, bun
+node_modules/
+*.tsbuildinfo
+.eslintcache
+
+# What a build makes, Python and JavaScript
+dist/
+
+# Claude Code: settings of this computer only
+**/.claude/settings.local.json

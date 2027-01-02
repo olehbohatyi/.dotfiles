@@ -17,7 +17,8 @@ bash/    .bash_profile, .bashrc
 zsh/     .zshrc, .config/zsh/ — what Tab suggests, history of commands,
          grey suggestions while you type
 pwsh/    .config/powershell/profile.ps1
-git/     .config/git/ — config, and the aliases it includes
+git/     .config/git/ — config, the aliases it includes, and ignore: files
+         that never go into any repository
 shell/   .config/shell/ — shared by bash+zsh: rc.sh loads prompt.sh,
          path.sh, env.sh and aliases.sh
 bat/     .config/bat/ — config, and two themes in the prompt's colors
@@ -84,6 +85,7 @@ ln -s ~/.dotfiles/zsh/.config/zsh/zsh-autosuggestions.zsh ~/.config/zsh/zsh-auto
 mkdir -p ~/.config/git ~/.config/shell
 ln -s ~/.dotfiles/git/.config/git/config ~/.config/git/config
 ln -s ~/.dotfiles/git/.config/git/aliases ~/.config/git/aliases
+ln -s ~/.dotfiles/git/.config/git/ignore ~/.config/git/ignore
 ln -s ~/.dotfiles/shell/.config/shell/*.sh ~/.config/shell/
 mkdir -p ~/.config/bat/themes
 ln -s ~/.dotfiles/bat/.config/bat/config ~/.config/bat/config

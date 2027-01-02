@@ -18,7 +18,8 @@ bash/    .bash_profile, .bashrc
 zsh/     .zshrc, .config/zsh/ — completion.zsh, history.zsh,
          suggestions.zsh and the plugin it loads, zsh-autosuggestions.zsh
 pwsh/    .config/powershell/profile.ps1
-git/     .config/git/ — config (read by git natively) + aliases it includes
+git/     .config/git/ — config and ignore (read by git natively) + aliases
+         that config includes
 shell/   .config/shell/ — shared by bash+zsh: rc.sh, sourced from both rc
          files, loads prompt.sh, path.sh, env.sh, aliases.sh
 bat/     .config/bat/ — config, and two themes in the prompt's colors
@@ -41,6 +42,12 @@ Documents-folder redirection, so ask `$PROFILE` there; never hardcode it.
 includes `aliases` by relative path. Never let either file own
 `user.name`/`user.email`/signing config: those stay in `~/.gitconfig`. That
 file must exist, or `git config --global` writes into the repo's `config`.
+
+`git/.config/git/ignore` applies to every repository on the machine, so only
+files that a tool makes by itself go there, never a name that can hold sources,
+like `build/` or `lib/`. fd and rg skip what it lists too. Claude Code may have
+made its own `~/.config/git/ignore`; its line is in ours, so move that file away
+before attaching.
 
 ## The shared prompt
 
