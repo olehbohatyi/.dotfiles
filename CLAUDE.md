@@ -23,6 +23,7 @@ git/     .config/git/ — config and ignore (read by git natively) + aliases
 shell/   .config/shell/ — shared by bash+zsh: rc.sh, sourced from both rc
          files, loads prompt.sh, path.sh, env.sh, aliases.sh
 bat/     .config/bat/ — config, and two themes in the prompt's colors
+micro/   .config/micro/ — settings.json, colorschemes/lambda.micro
 ripgrep/ .config/ripgrep/config — rg colors, loaded via RIPGREP_CONFIG_PATH
 fd/      .config/fd/ignore — read by fd natively, for every search
 lsd/     .config/lsd/ — config.yaml (columns, date), colors.yaml
@@ -216,7 +217,7 @@ means one more letter in the list and in the comment above it.
 
 ## Unified tool colors
 
-fd (through `env.sh`), lsd (both), bat and ripgrep (their own configs) use
+fd (through `env.sh`), lsd (both), bat, micro and ripgrep (their own configs) use
 the same five bright-ANSI slots as the prompt: 9 red, 10 green, 11 yellow, 12
 blue, 14 cyan. The table of what each color means is in `README.md`. **These are palette indices,
 never RGB or hex.** That's what makes the tools track the terminal theme the
@@ -224,9 +225,9 @@ same way `%F{11}` does; hardcoding `38;2;r;g;b` anywhere here would freeze
 one tool against a moving background. The prompt palette and this table are
 one design — change the prompt in `shell/.config/shell/prompt.sh` +
 `pwsh/.config/powershell/profile.ps1` and update `env.sh`,
-the bat, lsd and ripgrep configs and the README table in the same commit.
+the bat, lsd, micro and ripgrep configs and the README table in the same commit.
 
-Each tool needs a different mechanism, and only one of the four is a
+Each tool needs a different mechanism, and only one of the five is a
 straightforward env var:
 
 - **fd** reads `LS_COLORS` (so does GNU `ls`; BSD `ls` on macOS wants
@@ -245,6 +246,11 @@ straightforward env var:
   editing a theme or updating bat it needs `bat cache --build`; with an old
   cache bat stops with an error, and `cat` is aliased to it. If the theme file
   isn't linked, bat only warns and uses its default.
+- **micro** has its own theme, `micro/.config/micro/colorschemes/lambda.micro`,
+  with the roles of bat's `lambda`: change a role in both. Color names there are
+  palette slots, `brightyellow` is 11. micro writes a setting changed inside it
+  into `settings.json`, so into this repo. Its `.moyignore` is an allowlist, as
+  in `amm/`: `buffers/` and `backups/` are micro's own.
 - **rg** has no color env var at all, so they live in
   `ripgrep/.config/ripgrep/config`; `env.sh` tells rg where it is.
 

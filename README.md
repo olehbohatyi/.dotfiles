@@ -22,6 +22,7 @@ git/     .config/git/ — config, the aliases it includes, and ignore: files
 shell/   .config/shell/ — shared by bash+zsh: rc.sh loads prompt.sh,
          path.sh, env.sh and aliases.sh
 bat/     .config/bat/ — config, and two themes in the prompt's colors
+micro/   .config/micro/ — editor settings, and a theme in the prompt's colors
 ripgrep/ .config/ripgrep/config — search colors
 fd/      .config/fd/ignore — what fd never searches
 lsd/     .config/lsd/ — columns of the long view, and their colors
@@ -94,6 +95,9 @@ mkdir -p ~/.config/ripgrep
 ln -s ~/.dotfiles/ripgrep/.config/ripgrep/config ~/.config/ripgrep/config
 mkdir -p ~/.config/fd
 ln -s ~/.dotfiles/fd/.config/fd/ignore ~/.config/fd/ignore
+mkdir -p ~/.config/micro/colorschemes
+ln -s ~/.dotfiles/micro/.config/micro/settings.json ~/.config/micro/settings.json
+ln -s ~/.dotfiles/micro/.config/micro/colorschemes/lambda.micro ~/.config/micro/colorschemes/
 mkdir -p ~/.config/lsd
 ln -s ~/.dotfiles/lsd/.config/lsd/*.yaml ~/.config/lsd/
 ```
@@ -181,7 +185,8 @@ How each tool gets there: `fd` and `lsd` read `LS_COLORS` for file
 names; the other columns of `lsd` have their own file,
 `lsd/.config/lsd/colors.yaml`; `bat` has two
 themes in `bat/.config/bat/themes/`, `lambda` by default and `prompt` (if bat stops with an error after an
-update, run `bat cache --build`); `rg` has no color env var at all, so it reads
+update, run `bat cache --build`); `micro` has its own `lambda` in
+`micro/.config/micro/colorschemes/`; `rg` has no color env var at all, so it reads
 `ripgrep/.config/ripgrep/config`, whose path is set in
 `shell/.config/shell/env.sh`.
 

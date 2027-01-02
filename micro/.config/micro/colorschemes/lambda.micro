@@ -1,0 +1,37 @@
+# The same roles as the bat theme lambda, in the bright colors of the prompt.
+# Names, not hex: the colors come from the terminal theme.
+
+color-link default "brightwhite,default"
+color-link comment "brightblack"
+
+color-link statement "brightcyan"            # if, for, import
+color-link preproc "brightcyan"
+color-link identifier "brightyellow"         # names of functions and keys
+color-link type "brightred"                  # types and classes
+color-link constant "brightred"              # numbers, true, false
+color-link constant.string "brightgreen"
+color-link constant.specialChar "brightblue" # \n in a string
+color-link special "brightblue"
+color-link symbol "brightwhite"
+color-link symbol.tag "brightcyan"           # <div>
+color-link underlined "underline brightblue" # links
+
+color-link todo "bold brightyellow"
+color-link error "bold brightred"
+color-link hlsearch "black,brightyellow"     # what the search found
+color-link match-brace "underline brightyellow"
+color-link trailingws "default,brightred"    # spaces at the end of a line
+color-link tab-error "default,brightred"
+
+color-link line-number "brightblack"
+color-link current-line-number "brightyellow"
+color-link gutter-error "brightred"
+color-link gutter-warning "brightyellow"
+color-link diff-added "brightgreen"
+color-link diff-modified "brightyellow"
+color-link diff-deleted "brightred"
+
+color-link statusline "reverse default"
+color-link tabbar "reverse default"
+color-link indent-char "brightblack"
+color-link color-column "default,brightblack"
